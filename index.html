@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funky al Paka</title>
+    <style>
+        :root {
+            --bg-color: #111111;
+            --card-bg: #1e1e1e;
+            --text-color: #f5f5f5;
+            --accent-color: #ff6b35;
+            --accent-hover: #e85a25;
+            --secondary-text: #b0b0b0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* Header / Navigation */
+        header {
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1100px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            color: var(--text-color);
+            text-decoration: none;
+        }
+
+        .social-link {
+            color: var(--text-color);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .social-link:hover {
+            color: var(--accent-color);
+        }
+
+        /* Hauptbereich (Hero) */
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 3rem 1.5rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: clamp(2.8rem, 6vw, 4.5rem);
+            font-weight: 900;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--secondary-text);
+            margin-bottom: 2.5rem;
+            max-width: 550px;
+        }
+
+        /* Buttons */
+        .cta-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: #ffffff;
+            border: none;
+            padding: 1rem 2.2rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.15s ease, background-color 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-color);
+            border: 2px solid #333;
+            padding: 0.9rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: border-color 0.2s ease, color 0.2s ease;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--text-color);
+        }
+
+        /* Buchungs-Modal (Pop-up) */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+            z-index: 1000;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 480px;
+            text-align: left;
+            position: relative;
+            border: 1px solid #333;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1.2rem;
+            background: none;
+            border: none;
+            color: var(--secondary-text);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .modal-content h2 {
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-content p {
+            color: var(--secondary-text);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.3rem;
+            font-size: 0.9rem;
+            color: var(--secondary-text);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: 8px;
+            border: 1px solid #333;
+            background: #141414;
+            color: var(--text-color);
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: var(--secondary-text);
+            font-size: 0.85rem;
+            border-top: 1px solid #222;
+        }
+
+        footer a {
+            color: var(--secondary-text);
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">Funky al Paka</a>
+        <!-- HIER DEINEN INSTAGRAM-LINK EINTRAGEN -->
+        <a href="https://www.instagram.com/funky_al_paka?utm_source=qr&cnvx=ejl2a2hxZDYxOGQ5" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            Instagram
+        </a>
+    </header>
+
+    <main>
+        <h1>Funky al Paka</h1>
+        <p class="subtitle">Live-Musik, gute Vibes und unvergessliche Momente für dein Event.</p>
+        
+        <div class="cta-group">
+            <button class="btn-primary" onclick="openBooking()">Uns kann man buchen</button>
+            <!-- HIER DEINEN INSTAGRAM-LINK EINTRAGEN -->
+            <a href="https://www.instagram.com/funky_al_paka?utm_source=qr&cnvx=ejl2a2hxZDYxOGQ5" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                Folge uns auf Instagram
+            </a>
+        </div>
+    </main>
+
+    <!-- Buchungsfenster -->
+    <div class="modal-overlay" id="bookingModal" onclick="closeOnOverlay(event)">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeBooking()" aria-label="Schliessen">&times;</button>
+            <h2>Uns kann man buchen</h2>
+            <p>Schreib uns kurz, wann und wo dein Event stattfindet – wir melden uns bei dir.</p>
+            
+            <form onsubmit="sendBooking(event)">
+                <div class="form-group">
+                    <label for="name">Dein Name</label>
+                    <input type="text" id="name" required placeholder="Vorname Nachname">
+                </div>
+                <div class="form-group">
+                    <label for="date">Wunschdatum / Event</label>
+                    <input type="text" id="date" required placeholder="z. B. 15. August 2027, Stadtfest">
+                </div>
+                <div class="form-group">
+                    <label for="message">Nachricht</label>
+                    <textarea id="message" rows="3" required placeholder="Erzähl uns kurz von deinem Anlass..."></textarea>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%;">Anfrage per E-Mail senden</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Funky al Paka &bull; Kontakt: <a href="mailto:jerome.fauster@gmx.ch">jerome.fauster@gmx.ch</a></p>
+    </footer>
+
+    <script>
+        const modal = document.getElementById('bookingModal');
+
+        function openBooking() {
+            modal.classList.add('active');
+        }
+
+        function closeBooking() {
+            modal.classList.remove('active');
+        }
+
+        function closeOnOverlay(event) {
+            if (event.target === modal) {
+                closeBooking();
+            }
+        }
+
+        function sendBooking(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value;
+            const date = document.getElementById('date').value;
+            const message = document.getElementById('message').value;
+
+            const subject = encodeURIComponent(`Buchungsanfrage Funky al Paka – ${date}`);
+            const body = encodeURIComponent(`Hallo Funky al Paka,\n\nName: ${name}\nDatum / Event: ${date}\n\nNachricht:\n${message}`);
+
+            window.location.href = `mailto:jerome.fauster@gmx.ch?subject=${subject}&body=${body}`;
+            closeBooking();
+        }
+    </script>
+
+</body>
+</html>
