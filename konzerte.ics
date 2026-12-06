@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Funky al Paka//Konzerte//DE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Funky al Paka Konzerte
+X-WR-TIMEZONE:Europe/Zurich
+BEGIN:VEVENT
+UID:konzert-2026-12-19@funky-al-paka.ch
+DTSTAMP:20261206T210000Z
+DTSTART:20261219T200000
+DTEND:20261219T230000
+SUMMARY:Funky al Paka – Live Konzert
+LOCATION:Zürich, Schweiz
+DESCRIPTION:Live-Musik und gute Vibes mit Funky al Paka. Infos & Booking: https://www.funky-al-paka.ch
+END:VEVENT
+END:VCALENDAR
