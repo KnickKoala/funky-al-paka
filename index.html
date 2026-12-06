@@ -1,318 +1,730 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Funky al Paka</title>
-    <style>
-        :root {
-            --bg-color: #111111;
-            --card-bg: #1e1e1e;
-            --text-color: #f5f5f5;
-            --accent-color: #ff6b35;
-            --accent-hover: #e85a25;
-            --secondary-text: #b0b0b0;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Funky al Paka</title>
+  <link rel="icon" type="image/svg+xml" href="Funky%20al%20Paka.svg">
+  <style>
+    :root {
+      --bg-black: #000000;
+      --bg-card: #121212;
+      --purple-main: #8c6ff7;
+      --cream: #fcf6d8;
+      --cream-hover: #f3e8b5;
+      --text-white: #ffffff;
+      --text-muted: #b8b8b8;
+      --border-dark: #2a2a2a;
+    }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-            line-height: 1.6;
-        }
+    body {
+      background-color: var(--bg-black);
+      color: var(--text-white);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
 
-        /* Header / Navigation */
-        header {
-            padding: 1.5rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            max-width: 1100px;
-            width: 100%;
-            margin: 0 auto;
-        }
+    /* Header & Banner */
+    .hero-banner {
+      position: relative;
+      background-color: var(--purple-main);
+      background-image: url("Funky%20al%20Paka%20Banner.jpg");
+      background-size: cover;
+      background-position: center;
+      min-height: 340px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 28px 48px;
+    }
 
-        .logo {
-            font-size: 1.4rem;
-            font-weight: 800;
-            letter-spacing: 0.5px;
-            color: var(--text-color);
-            text-decoration: none;
-        }
+    .hero-banner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.14);
+      pointer-events: none;
+    }
 
-        .social-link {
-            color: var(--text-color);
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-weight: 500;
-            transition: color 0.2s ease;
-        }
+    .topbar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
 
-        .social-link:hover {
-            color: var(--accent-color);
-        }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-white);
+      font-weight: 700;
+      font-size: 1.15rem;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+    }
 
-        /* Hauptbereich (Hero) */
-        main {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 3rem 1.5rem;
-            max-width: 800px;
-            margin: 0 auto;
-        }
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #000;
+      background: var(--purple-main);
+    }
 
-        h1 {
-            font-size: clamp(2.8rem, 6vw, 4.5rem);
-            font-weight: 900;
-            margin-bottom: 1rem;
-            letter-spacing: -1px;
-        }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
 
-        .subtitle {
-            font-size: 1.2rem;
-            color: var(--secondary-text);
-            margin-bottom: 2.5rem;
-            max-width: 550px;
-        }
+    nav a {
+      color: var(--text-white);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 4px 2px;
+      border-bottom: 2px solid transparent;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
 
-        /* Buttons */
-        .cta-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
-            justify-content: center;
-        }
+    nav a:hover,
+    nav a.active {
+      border-bottom-color: var(--cream);
+    }
 
-        .btn-primary {
-            background-color: var(--accent-color);
-            color: #ffffff;
-            border: none;
-            padding: 1rem 2.2rem;
-            font-size: 1.1rem;
-            font-weight: 700;
-            border-radius: 50px;
-            cursor: pointer;
-            text-decoration: none;
-            transition: transform 0.15s ease, background-color 0.2s ease;
-        }
+    .hero-center {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      margin: auto 0;
+      padding-top: 24px;
+    }
 
-        .btn-primary:hover {
-            background-color: var(--accent-hover);
-            transform: translateY(-2px);
-        }
+    .hero-center h1 {
+      font-size: clamp(2.6rem, 6vw, 4.4rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--text-white);
+      text-shadow: 0 4px 14px rgba(0, 0, 0, 0.75);
+      margin-bottom: 14px;
+    }
 
-        .btn-secondary {
-            background-color: transparent;
-            color: var(--text-color);
-            border: 2px solid #333;
-            padding: 0.9rem 2rem;
-            font-size: 1.1rem;
-            font-weight: 600;
-            border-radius: 50px;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            transition: border-color 0.2s ease, color 0.2s ease;
-        }
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
 
-        .btn-secondary:hover {
-            border-color: var(--text-color);
-        }
+    .insta-icon-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.65);
+      color: var(--text-white);
+      text-decoration: none;
+      transition: transform 0.2s, background 0.2s;
+    }
 
-        /* Buchungs-Modal (Pop-up) */
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.8);
-            justify-content: center;
-            align-items: center;
-            padding: 1rem;
-            z-index: 1000;
-        }
+    .insta-icon-link:hover {
+      transform: scale(1.08);
+      background: #000000;
+    }
 
-        .modal-overlay.active {
-            display: flex;
-        }
+    /* Buttons */
+    .btn-cream {
+      display: inline-block;
+      background-color: var(--cream);
+      color: #111111;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 11px 28px;
+      border-radius: 999px;
+      border: none;
+      text-decoration: none;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+      transition: background-color 0.2s, transform 0.15s;
+    }
 
-        .modal-content {
-            background: var(--card-bg);
-            padding: 2rem;
-            border-radius: 16px;
-            width: 100%;
-            max-width: 480px;
-            text-align: left;
-            position: relative;
-            border: 1px solid #333;
-        }
+    .btn-cream:hover {
+      background-color: var(--cream-hover);
+      transform: translateY(-1px);
+    }
 
-        .close-btn {
-            position: absolute;
-            top: 1rem;
-            right: 1.2rem;
-            background: none;
-            border: none;
-            color: var(--secondary-text);
-            font-size: 1.5rem;
-            cursor: pointer;
-        }
+    /* Main Content & Pages */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 40px 24px 64px;
+    }
 
-        .modal-content h2 {
-            margin-bottom: 0.5rem;
-        }
+    .page-section {
+      display: none;
+    }
 
-        .modal-content p {
-            color: var(--secondary-text);
-            font-size: 0.95rem;
-            margin-bottom: 1.5rem;
-        }
+    .page-section.active {
+      display: block;
+      animation: fadeIn 0.2s ease-in-out;
+    }
 
-        .form-group {
-            margin-bottom: 1rem;
-        }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
-        .form-group label {
-            display: block;
-            margin-bottom: 0.3rem;
-            font-size: 0.9rem;
-            color: var(--secondary-text);
-        }
+    .three-col-buttons {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      margin-bottom: 36px;
+    }
 
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            padding: 0.75rem;
-            border-radius: 8px;
-            border: 1px solid #333;
-            background: #141414;
-            color: var(--text-color);
-            font-family: inherit;
-        }
+    .two-col-buttons {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      max-width: 720px;
+      margin: 0 auto 36px;
+    }
 
-        .form-group input:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: var(--accent-color);
-        }
+    .card-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-dark);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+    }
 
-        /* Footer */
-        footer {
-            text-align: center;
-            padding: 2rem 1rem;
-            color: var(--secondary-text);
-            font-size: 0.85rem;
-            border-top: 1px solid #222;
-        }
+    .card-box h2 {
+      color: var(--cream);
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+    }
 
-        footer a {
-            color: var(--secondary-text);
-            text-decoration: underline;
-        }
-    </style>
+    .card-box p {
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    /* Konzert-Liste */
+    .concert-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .concert-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-dark);
+      border-left: 4px solid var(--purple-main);
+      border-radius: 10px;
+      padding: 18px 22px;
+      margin-bottom: 14px;
+    }
+
+    .concert-date {
+      font-weight: 700;
+      color: var(--cream);
+      font-size: 1.05rem;
+    }
+
+    .concert-details {
+      color: var(--text-white);
+      font-size: 1rem;
+    }
+
+    .concert-sub {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Formulare */
+    .form-container {
+      max-width: 660px;
+      margin: 0 auto;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-dark);
+      border-top: 6px solid var(--purple-main);
+      border-radius: 14px;
+      padding: 32px;
+    }
+
+    .form-container h2 {
+      font-size: 1.6rem;
+      margin-bottom: 8px;
+      color: var(--text-white);
+    }
+
+    .form-container .form-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label.field-label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text-white);
+    }
+
+    .required-star {
+      color: #ff6b6b;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="date"],
+    input[type="time"],
+    textarea {
+      width: 100%;
+      background-color: #1c1c1c;
+      border: 1px solid #383838;
+      border-radius: 8px;
+      padding: 11px 14px;
+      color: var(--text-white);
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--purple-main);
+    }
+
+    .option-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-white);
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .option-item input[type="radio"],
+    .option-item input[type="checkbox"] {
+      accent-color: var(--purple-main);
+      width: 17px;
+      height: 17px;
+    }
+
+    .inline-other {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .inline-other input[type="text"] {
+      flex: 1;
+      min-width: 180px;
+      padding: 7px 10px;
+    }
+
+    /* Impressum */
+    .impressum-text p {
+      margin-bottom: 14px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .impressum-text strong {
+      color: var(--text-white);
+    }
+
+    /* Footer */
+    footer {
+      padding: 24px 28px;
+      max-width: 1060px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    footer a {
+      color: var(--text-muted);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    footer a:hover {
+      color: var(--cream);
+    }
+  </style>
 </head>
 <body>
 
-    <header>
-        <a href="#" class="logo">Funky al Paka</a>
-        <!-- HIER DEINEN INSTAGRAM-LINK EINTRAGEN -->
-        <a href="https://www.instagram.com/funky_al_paka?utm_source=qr&cnvx=ejl2a2hxZDYxOGQ5" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-            </svg>
-            Instagram
-        </a>
-    </header>
-
-    <main>
-        <h1>Funky al Paka</h1>
-        <p class="subtitle">Live-Musik, gute Vibes und unvergessliche Momente für dein Event.</p>
-        
-        <div class="cta-group">
-            <button class="btn-primary" onclick="openBooking()">Uns kann man buchen</button>
-            <!-- HIER DEINEN INSTAGRAM-LINK EINTRAGEN -->
-            <a href="https://www.instagram.com/funky_al_paka?utm_source=qr&cnvx=ejl2a2hxZDYxOGQ5" target="_blank" rel="noopener noreferrer" class="btn-secondary">
-                Folge uns auf Instagram
-            </a>
-        </div>
-    </main>
-
-    <!-- Buchungsfenster -->
-    <div class="modal-overlay" id="bookingModal" onclick="closeOnOverlay(event)">
-        <div class="modal-content">
-            <button class="close-btn" onclick="closeBooking()" aria-label="Schliessen">&times;</button>
-            <h2>Uns kann man buchen</h2>
-            <p>Schreib uns kurz, wann und wo dein Event stattfindet – wir melden uns bei dir.</p>
-            
-            <form onsubmit="sendBooking(event)">
-                <div class="form-group">
-                    <label for="name">Dein Name</label>
-                    <input type="text" id="name" required placeholder="Vorname Nachname">
-                </div>
-                <div class="form-group">
-                    <label for="date">Wunschdatum / Event</label>
-                    <input type="text" id="date" required placeholder="z. B. 15. August 2027, Stadtfest">
-                </div>
-                <div class="form-group">
-                    <label for="message">Nachricht</label>
-                    <textarea id="message" rows="3" required placeholder="Erzähl uns kurz von deinem Anlass..."></textarea>
-                </div>
-                <button type="submit" class="btn-primary" style="width: 100%;">Anfrage per E-Mail senden</button>
-            </form>
-        </div>
+  <!-- Banner & Navigation -->
+  <header class="hero-banner">
+    <div class="topbar">
+      <a class="brand" onclick="showPage('home')">
+        <img src="Funky%20al%20Paka.svg" alt="Funky al Paka Logo">
+        <span>Funky al Paka</span>
+      </a>
+      <nav>
+        <a id="nav-home" class="active" onclick="showPage('home')">Home</a>
+        <a id="nav-konzerte" onclick="showPage('konzerte')">Konzerte</a>
+        <a id="nav-ueber-uns" onclick="showPage('ueber-uns')">Über uns</a>
+        <a id="nav-kontakt" onclick="showPage('kontakt')">Kontakt</a>
+        <a id="nav-newsletter" onclick="showPage('newsletter')">Newsletter</a>
+        <a id="nav-buchen" onclick="showPage('buchen')">Buchen</a>
+      </nav>
     </div>
 
-    <footer>
-        <p>&copy; 2026 Funky al Paka &bull; Kontakt: <a href="mailto:jerome.fauster@gmx.ch">jerome.fauster@gmx.ch</a></p>
-    </footer>
+    <div class="hero-center">
+      <h1 id="hero-title">Funky al Paka</h1>
+      <div class="hero-actions" id="hero-home-actions">
+        <a class="insta-icon-link" href="https://www.instagram.com/funkyalpaka" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+        <button class="btn-cream" onclick="showPage('buchen')">Uns kann man buchen</button>
+      </div>
+    </div>
+  </header>
 
-    <script>
-        const modal = document.getElementById('bookingModal');
+  <main>
+    <!-- SEITE: HOME -->
+    <section id="page-home" class="page-section active">
+      <div class="three-col-buttons">
+        <button class="btn-cream" onclick="showPage('ueber-uns')">Das sind wir</button>
+        <button class="btn-cream" onclick="showPage('konzerte')">Live erleben</button>
+        <button class="btn-cream" onclick="showPage('newsletter')">Unser Newsletter</button>
+      </div>
 
-        function openBooking() {
-            modal.classList.add('active');
-        }
+      <div class="card-box" style="text-align: center; padding: 42px 24px;">
+        <h2>Live-Musik, Funk &amp; gute Vibes</h2>
+        <p style="max-width: 620px; margin: 0 auto 22px;">
+          Ob Hochzeit, Firmenfeier, Geburtstag oder Festival – Funky al Paka bringt groovige Live-Musik und unvergessliche Stimmung auf eure Bühne.
+        </p>
+        <button class="btn-cream" onclick="showPage('buchen')">Jetzt unverbindlich anfragen</button>
+      </div>
+    </section>
 
-        function closeBooking() {
-            modal.classList.remove('active');
-        }
+    <!-- SEITE: KONZERTE -->
+    <section id="page-konzerte" class="page-section">
+      <div class="concert-header">
+        <div>
+          <h2 style="color: var(--cream); margin-bottom: 4px;">Kommende Konzerte</h2>
+          <p style="color: var(--text-muted); font-size: 0.95rem;">Lade unsere Termine direkt in deinen Kalender herunter.</p>
+        </div>
+        <a class="btn-cream" href="konzerte.ics" download="Funky_al_Paka_Konzerte.ics">Kalender-Datei (.ics) herunterladen</a>
+      </div>
 
-        function closeOnOverlay(event) {
-            if (event.target === modal) {
-                closeBooking();
-            }
-        }
+      <!-- Konzert-Einträge (hier kannst du jederzeit neue Konzerte kopieren & anpassen) -->
+      <div class="concert-item">
+        <div>
+          <div class="concert-date">Samstag, 19. Dezember 2026 • 20:00 Uhr</div>
+          <div class="concert-details">Funky al Paka – Live Konzert</div>
+          <div class="concert-sub">Ort: Zürich (Details folgen über den Newsletter)</div>
+        </div>
+        <a class="btn-cream" href="konzerte.ics" download="Funky_al_Paka_Konzerte.ics">Zum Kalender hinzufügen</a>
+      </div>
+    </section>
 
-        function sendBooking(event) {
-            event.preventDefault();
-            const name = document.getElementById('name').value;
-            const date = document.getElementById('date').value;
-            const message = document.getElementById('message').value;
+    <!-- SEITE: ÜBER UNS -->
+    <section id="page-ueber-uns" class="page-section">
+      <div class="card-box">
+        <h2>Über Funky al Paka</h2>
+        <p>
+          Wir sind Funky al Paka – eine Live-Band mit Leidenschaft für Funk, Soul, Pop und tanzbare Grooves.
+        </p>
+        <p>
+          Hier kannst du euren Bandtext, eure Besetzung oder Fotos von Auftritten einfügen.
+        </p>
+      </div>
+    </section>
 
-            const subject = encodeURIComponent(`Buchungsanfrage Funky al Paka – ${date}`);
-            const body = encodeURIComponent(`Hallo Funky al Paka,\n\nName: ${name}\nDatum / Event: ${date}\n\nNachricht:\n${message}`);
+    <!-- SEITE: KONTAKT -->
+    <section id="page-kontakt" class="page-section">
+      <div class="two-col-buttons">
+        <button class="btn-cream" onclick="showPage('newsletter')">Unser Newsletter</button>
+        <button class="btn-cream" onclick="showPage('buchen')">Uns kann man buchen</button>
+      </div>
 
-            window.location.href = `mailto:jerome.fauster@gmx.ch?subject=${subject}&body=${body}`;
-            closeBooking();
-        }
-    </script>
+      <div class="card-box" style="max-width: 720px; margin: 0 auto; text-align: center;">
+        <h2>Direkter Kontakt</h2>
+        <p>Du hast eine allgemeine Frage an die Band?</p>
+        <p style="color: var(--text-white); font-weight: 600;">
+          E-Mail: <a href="mailto:jerome.fauster@gmx.ch" style="color: var(--cream);">jerome.fauster@gmx.ch</a>
+        </p>
+      </div>
+    </section>
 
+    <!-- SEITE: NEWSLETTER (E-Mail-Formular ohne Google Forms) -->
+    <section id="page-newsletter" class="page-section">
+      <div class="form-container">
+        <h2>Funky Newsletter Anmeldung</h2>
+        <p class="form-desc">Melde dich für den Funky al Paka Newsletter an und verpasse keine Konzerte mehr.</p>
+
+        <form onsubmit="sendNewsletterMail(event)">
+          <div class="form-group">
+            <label class="field-label" for="nl-vorname">Vorname <span class="required-star">*</span></label>
+            <input type="text" id="nl-vorname" required placeholder="Dein Vorname">
+          </div>
+
+          <div class="form-group">
+            <label class="field-label" for="nl-nachname">Nachname <span class="required-star">*</span></label>
+            <input type="text" id="nl-nachname" required placeholder="Dein Nachname">
+          </div>
+
+          <div class="form-group">
+            <label class="field-label" for="nl-email">E-Mail-Adresse <span class="required-star">*</span></label>
+            <input type="email" id="nl-email" required placeholder="deine@email.ch">
+          </div>
+
+          <div class="form-group">
+            <label class="field-label">Wie bist du auf uns aufmerksam geworden?</label>
+            <div class="option-list">
+              <label class="option-item"><input type="radio" name="nl-quelle" value="Social Media"> Social Media</label>
+              <label class="option-item"><input type="radio" name="nl-quelle" value="Freunde und Bekannte"> Freunde und Bekannte</label>
+              <label class="option-item"><input type="radio" name="nl-quelle" value="Live-Auftritt / Konzert"> Live-Auftritt / Konzert</label>
+              <label class="option-item"><input type="radio" name="nl-quelle" value="Musikstreaming-Dienst"> Musikstreaming-Dienst</label>
+              <label class="option-item"><input type="radio" name="nl-quelle" value="Suchmaschine"> Suchmaschine</label>
+              <label class="option-item"><input type="radio" name="nl-quelle" value="Plakat / Flyer"> Plakat / Flyer</label>
+              <label class="option-item"><input type="radio" name="nl-quelle" value="Sonstiges"> Sonstiges</label>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-cream">Per E-Mail anmelden</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- SEITE: BUCHEN (E-Mail-Formular ohne Google Forms) -->
+    <section id="page-buchen" class="page-section">
+      <div class="form-container">
+        <h2>Buchungsanfrage Funky al Paka</h2>
+        <p class="form-desc">Füllen Sie dieses Formular aus, um die Band Funky al Paka für Ihre Veranstaltung anzufragen.</p>
+
+        <form onsubmit="sendBookingMail(event)">
+          <div class="form-group">
+            <label class="field-label" for="bk-name">Vollständiger Name <span class="required-star">*</span></label>
+            <input type="text" id="bk-name" required placeholder="Vor- und Nachname">
+          </div>
+
+          <div class="form-group">
+            <label class="field-label" for="bk-email">E-Mail-Adresse <span class="required-star">*</span></label>
+            <input type="email" id="bk-email" required placeholder="ihre@email.ch">
+          </div>
+
+          <div class="form-group">
+            <label class="field-label" for="bk-tel">Telefonnummer</label>
+            <input type="tel" id="bk-tel" placeholder="+41 79 000 00 00">
+          </div>
+
+          <div class="form-group">
+            <label class="field-label">Art der Veranstaltung <span class="required-star">*</span></label>
+            <div class="option-list">
+              <label class="option-item"><input type="radio" name="bk-art" value="Hochzeit" required> Hochzeit</label>
+              <label class="option-item"><input type="radio" name="bk-art" value="Firmenfeier"> Firmenfeier</label>
+              <label class="option-item"><input type="radio" name="bk-art" value="Geburtstag"> Geburtstag</label>
+              <label class="option-item"><input type="radio" name="bk-art" value="Öffentliches Konzert"> Öffentliches Konzert</label>
+              <label class="option-item"><input type="radio" name="bk-art" value="Sonstiges"> Sonstiges</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="field-label" for="bk-datum">Datum der Veranstaltung <span class="required-star">*</span></label>
+            <input type="date" id="bk-datum" required>
+          </div>
+
+          <div class="form-group">
+            <label class="field-label" for="bk-zeit">Ungefähre Startzeit des Auftritts <span class="required-star">*</span></label>
+            <input type="time" id="bk-zeit" required>
+          </div>
+
+          <div class="form-group">
+            <label class="field-label" for="bk-ort">Veranstaltungsort <span class="required-star">*</span></label>
+            <input type="text" id="bk-ort" required placeholder="Lokalität, PLZ und Ort">
+          </div>
+
+          <div class="form-group">
+            <label class="field-label">Welche Ausstattung ist vor Ort vorhanden?</label>
+            <div class="option-list">
+              <label class="option-item"><input type="checkbox" name="bk-tech" value="Schlagzeug"> Schlagzeug</label>
+              <label class="option-item"><input type="checkbox" name="bk-tech" value="Bühne mit Beleuchtung"> Bühne mit Beleuchtung</label>
+              <label class="option-item"><input type="checkbox" name="bk-tech" value="Mikrofone"> Mikrofone</label>
+              <label class="option-item"><input type="checkbox" name="bk-tech" value="Nichts davon"> Nichts davon</label>
+              <div class="inline-other">
+                <label class="option-item"><input type="checkbox" id="bk-tech-other-check"> Sonstiges:</label>
+                <input type="text" id="bk-tech-other-text" placeholder="Weitere Technik...">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="field-label" for="bk-wuensche">Besondere Wünsche oder Anmerkungen</label>
+            <textarea id="bk-wuensche" rows="4" placeholder="Ablauf, gewünschte Spielzeit, Musikwünsche..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-cream">Buchungsanfrage per E-Mail senden</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- SEITE: IMPRESSUM -->
+    <section id="page-impressum" class="page-section">
+      <div class="card-box impressum-text">
+        <p>
+          <strong>Verantwortlich für den Inhalt dieser Website:</strong>
+          Funky al Paka c/o Jérôme Fauster Hirschgartnerweg 24, 8057 Zürich, Schweiz
+        </p>
+        <p>
+          <strong>Kontakt &amp; Booking:</strong>
+          E-Mail: <a href="mailto:jerome.fauster@gmx.ch" style="color: var(--cream);">jerome.fauster@gmx.ch</a> | Telefon: +41 76 456 01 11
+        </p>
+        <p>
+          <strong>Bildnachweise &amp; Urheberrecht:</strong>
+          Alle auf dieser Website veröffentlichten Inhalte (Texte, Musik, Logos, Fotos) unterliegen dem Urheberrecht. Logos und Designs: Jéréme Fauster. Bandfotos: [Name des Fotografen / der Fotografin].
+        </p>
+        <p>
+          <strong>Haftungsausschluss:</strong>
+          Trotz sorgfältiger inhaltlicher Kontrolle übernehmen wir keine Haftung für die Inhalte externer Links (z. B. Konzertlocations, Ticketanbieter, Social Media). Für den Inhalt der verlinkten Seiten sind ausschließlich deren Betreiber verantwortlich.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a onclick="showPage('impressum')">Impressum</a>
+    <span>© 2026 Funky al Paka</span>
+  </footer>
+
+  <script>
+    const pageTitles = {
+      'home': 'Funky al Paka',
+      'konzerte': 'Konzerte',
+      'ueber-uns': 'Über uns',
+      'kontakt': 'Kontakt',
+      'newsletter': 'Newsletter',
+      'buchen': 'Buchen',
+      'impressum': 'Impressum'
+    };
+
+    function showPage(pageId) {
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+      document.querySelectorAll('nav a').forEach(link => link.classList.remove('active'));
+
+      const targetSection = document.getElementById('page-' + pageId);
+      if (targetSection) targetSection.classList.add('active');
+
+      const navLink = document.getElementById('nav-' + pageId);
+      if (navLink) navLink.classList.add('active');
+
+      document.getElementById('hero-title').textContent = pageTitles[pageId] || 'Funky al Paka';
+      document.getElementById('hero-home-actions').style.display = (pageId === 'home') ? 'flex' : 'none';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function sendNewsletterMail(event) {
+      event.preventDefault();
+      const vorname = document.getElementById('nl-vorname').value.trim();
+      const nachname = document.getElementById('nl-nachname').value.trim();
+      const email = document.getElementById('nl-email').value.trim();
+      const quelleRadio = document.querySelector('input[name="nl-quelle"]:checked');
+      const quelle = quelleRadio ? quelleRadio.value : 'Keine Angabe';
+
+      const subject = encodeURIComponent('Funky Newsletter Anmeldung: ' + vorname + ' ' + nachname);
+      const body = encodeURIComponent(
+        'Neue Newsletter-Anmeldung über funky-al-paka.ch:\n\n' +
+        'Vorname: ' + vorname + '\n' +
+        'Nachname: ' + nachname + '\n' +
+        'E-Mail-Adresse: ' + email + '\n' +
+        'Aufmerksam geworden über: ' + quelle + '\n'
+      );
+
+      window.location.href = 'mailto:jerome.fauster@gmx.ch?subject=' + subject + '&body=' + body;
+    }
+
+    function sendBookingMail(event) {
+      event.preventDefault();
+      const name = document.getElementById('bk-name').value.trim();
+      const email = document.getElementById('bk-email').value.trim();
+      const tel = document.getElementById('bk-tel').value.trim() || 'Keine Angabe';
+      const artRadio = document.querySelector('input[name="bk-art"]:checked');
+      const art = artRadio ? artRadio.value : 'Keine Angabe';
+      const datum = document.getElementById('bk-datum').value;
+      const zeit = document.getElementById('bk-zeit').value;
+      const ort = document.getElementById('bk-ort').value.trim();
+      const wuensche = document.getElementById('bk-wuensche').value.trim() || 'Keine';
+
+      const checkedTech = Array.from(document.querySelectorAll('input[name="bk-tech"]:checked')).map(cb => cb.value);
+      if (document.getElementById('bk-tech-other-check').checked) {
+        const otherVal = document.getElementById('bk-tech-other-text').value.trim();
+        checkedTech.push(otherVal ? 'Sonstiges: ' + otherVal : 'Sonstiges');
+      }
+      const ausstattung = checkedTech.length > 0 ? checkedTech.join(', ') : 'Keine Angabe';
+
+      const subject = encodeURIComponent('Buchungsanfrage Funky al Paka – ' + datum + ' (' + name + ')');
+      const body = encodeURIComponent(
+        'Neue Buchungsanfrage über funky-al-paka.ch:\n\n' +
+        'Vollständiger Name: ' + name + '\n' +
+        'E-Mail-Adresse: ' + email + '\n' +
+        'Telefonnummer: ' + tel + '\n' +
+        'Art der Veranstaltung: ' + art + '\n' +
+        'Datum der Veranstaltung: ' + datum + '\n' +
+        'Ungefähre Startzeit: ' + zeit + '\n' +
+        'Veranstaltungsort: ' + ort + '\n' +
+        'Vorhandene Ausstattung: ' + ausstattung + '\n' +
+        'Besondere Wünsche / Anmerkungen:\n' + wuensche + '\n'
+      );
+
+      window.location.href = 'mailto:jerome.fauster@gmx.ch?subject=' + subject + '&body=' + body;
+    }
+  </script>
 </body>
 </html>
