@@ -6,7 +6,7 @@
   <title>Funky al Paka</title>
   <link rel="icon" type="image/svg+xml" href="Funky%20al%20Paka.svg">
   <style>
-  :root {
+    :root {
       --bg-black: #000000;
       --bg-card: #121212;
       --purple-main: #946bff;
@@ -37,7 +37,8 @@
     .hero-banner {
       position: relative;
       background-color: var(--purple-main);
-      background-image: url("Funky%20al%20Paka%20Banner.jpg");
+      background-image: url("./Funky%20al%20Paka%20Banner.jpg");
+      background-repeat: no-repeat;
       background-size: cover;
       background-position: center;
       min-height: 340px;
@@ -45,14 +46,6 @@
       flex-direction: column;
       justify-content: space-between;
       padding: 18px 28px 48px;
-    }
-
-    .hero-banner::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.14);
-      pointer-events: none;
     }
 
     .topbar {
@@ -73,7 +66,7 @@
       color: var(--text-white);
       font-weight: 700;
       font-size: 1.15rem;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
       cursor: pointer;
     }
 
@@ -100,7 +93,7 @@
       font-weight: 600;
       padding: 4px 2px;
       border-bottom: 2px solid transparent;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
       cursor: pointer;
       transition: border-color 0.2s;
     }
@@ -123,7 +116,7 @@
       font-weight: 900;
       letter-spacing: -0.02em;
       color: var(--text-white);
-      text-shadow: 0 4px 14px rgba(0, 0, 0, 0.75);
+      text-shadow: 0 4px 14px rgba(0, 0, 0, 0.85);
       margin-bottom: 14px;
     }
 
@@ -141,7 +134,7 @@
       width: 38px;
       height: 38px;
       border-radius: 10px;
-      background: rgba(0, 0, 0, 0.65);
+      background: rgba(0, 0, 0, 0.75);
       color: var(--text-white);
       text-decoration: none;
       transition: transform 0.2s, background 0.2s;
@@ -497,14 +490,6 @@
       <div class="alpaka-stage">
         <!-- Sobald fertig, hier z.B. <img src="alpaka-animation.gif" alt="Funky al Paka Animation"> einfügen -->
       </div>
-
-      <div class="card-box" style="text-align: center; padding: 42px 24px;">
-        <h2>Live-Musik, Funk &amp; gute Vibes</h2>
-        <p style="max-width: 620px; margin: 0 auto 22px;">
-          Ob Hochzeit, Firmenfeier, Geburtstag oder Festival – Funky al Paka bringt groovige Live-Musik und unvergessliche Stimmung auf eure Bühne.
-        </p>
-        <button class="btn-cream" onclick="showPage('buchen')">Jetzt unverbindlich anfragen</button>
-      </div>
     </section>
 
     <!-- SEITE: KONZERTE -->
@@ -528,7 +513,7 @@
       </div>
     </section>
 
-    <!-- SEITE: ÜBER UNS (Vorlage zum Ausfüllen) -->
+    <!-- SEITE: ÜBER UNS -->
     <section id="page-ueber-uns" class="page-section">
       <div class="card-box">
         <h2>Wer ist Funky al Paka?</h2>
@@ -576,7 +561,7 @@
       </div>
     </section>
 
-    <!-- SEITE: NEWSLETTER (E-Mail-Formular ohne Google Forms) -->
+    <!-- SEITE: NEWSLETTER -->
     <section id="page-newsletter" class="page-section">
       <div class="form-container">
         <h2>Funky Newsletter Anmeldung</h2>
@@ -616,7 +601,7 @@
       </div>
     </section>
 
-    <!-- SEITE: BUCHEN (E-Mail-Formular ohne Google Forms) -->
+    <!-- SEITE: BUCHEN -->
     <section id="page-buchen" class="page-section">
       <div class="form-container">
         <h2>Buchungsanfrage Funky al Paka</h2>
