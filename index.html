@@ -74,6 +74,7 @@
       font-weight: 700;
       font-size: 1.15rem;
       text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+      cursor: pointer;
     }
 
     .brand img {
@@ -203,12 +204,25 @@
       margin-bottom: 36px;
     }
 
-    .two-col-buttons {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 24px;
-      max-width: 720px;
-      margin: 0 auto 36px;
+    /* Breiter Bereich für das animierte Alpaka */
+    .alpaka-stage {
+      width: 100%;
+      height: 170px;
+      background-color: #242424;
+      border: 1px dashed #4a4a4a;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .alpaka-stage img,
+    .alpaka-stage video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
     }
 
     .card-box {
@@ -228,6 +242,41 @@
     .card-box p {
       color: var(--text-muted);
       margin-bottom: 14px;
+    }
+
+    /* Über uns Grid */
+    .band-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-top: 24px;
+    }
+
+    .member-card {
+      background-color: #181818;
+      border: 1px solid var(--border-dark);
+      border-top: 4px solid var(--purple-main);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .member-card h3 {
+      color: var(--text-white);
+      font-size: 1.15rem;
+      margin-bottom: 4px;
+    }
+
+    .member-role {
+      color: var(--cream);
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .member-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 0;
     }
 
     /* Konzert-Liste */
@@ -415,7 +464,6 @@
         <a id="nav-home" class="active" onclick="showPage('home')">Home</a>
         <a id="nav-konzerte" onclick="showPage('konzerte')">Konzerte</a>
         <a id="nav-ueber-uns" onclick="showPage('ueber-uns')">Über uns</a>
-        <a id="nav-kontakt" onclick="showPage('kontakt')">Kontakt</a>
         <a id="nav-newsletter" onclick="showPage('newsletter')">Newsletter</a>
         <a id="nav-buchen" onclick="showPage('buchen')">Buchen</a>
       </nav>
@@ -445,6 +493,11 @@
         <button class="btn-cream" onclick="showPage('newsletter')">Unser Newsletter</button>
       </div>
 
+      <!-- Platzhalter für die breite Alpaka-Animation -->
+      <div class="alpaka-stage">
+        <!-- Sobald fertig, hier z.B. <img src="alpaka-animation.gif" alt="Funky al Paka Animation"> einfügen -->
+      </div>
+
       <div class="card-box" style="text-align: center; padding: 42px 24px;">
         <h2>Live-Musik, Funk &amp; gute Vibes</h2>
         <p style="max-width: 620px; margin: 0 auto 22px;">
@@ -464,27 +517,62 @@
         <a class="btn-cream" href="konzerte.ics" download="Funky_al_Paka_Konzerte.ics">Kalender-Datei (.ics) herunterladen</a>
       </div>
 
-      <!-- Konzert-Einträge (hier kannst du jederzeit neue Konzerte kopieren & anpassen) -->
+      <!-- Konzert: Donnerstag, 10. Dezember 2026 -->
       <div class="concert-item">
         <div>
-          <div class="concert-date">Samstag, 19. Dezember 2026 • 20:00 Uhr</div>
-          <div class="concert-details">Funky al Paka – Live Konzert</div>
-          <div class="concert-sub">Ort: Zürich (Details folgen über den Newsletter)</div>
+          <div class="concert-date">Donnerstag, 10. Dezember 2026 • 20:00 Uhr</div>
+          <div class="concert-details">Funky al Paka – Live im Neumarkt</div>
+          <div class="concert-sub">Ort: Neumarkt, Winterthur</div>
         </div>
         <a class="btn-cream" href="konzerte.ics" download="Funky_al_Paka_Konzerte.ics">Zum Kalender hinzufügen</a>
       </div>
     </section>
 
-    <!-- SEITE: ÜBER UNS -->
+    <!-- SEITE: ÜBER UNS (Vorlage zum Ausfüllen) -->
     <section id="page-ueber-uns" class="page-section">
       <div class="card-box">
-        <h2>Über Funky al Paka</h2>
+        <h2>Wer ist Funky al Paka?</h2>
         <p>
-          Wir sind Funky al Paka – eine Live-Band mit Leidenschaft für Funk, Soul, Pop und tanzbare Grooves.
+          Wir sind <strong>Funky al Paka</strong> aus dem Raum Zürich/Winterthur – eine junge, energiegeladene Live-Band mit einer grossen Portion Groove, Spielfreude und Funk im Blut.
         </p>
         <p>
-          Hier kannst du euren Bandtext, eure Besetzung oder Fotos von Auftritten einfügen.
+          [Hier euren eigenen Bandtext einfügen: Wann habt ihr euch gegründet? Welche Songs/Stile spielt ihr – z. B. Funk, Soul, Disco, Pop-Klassiker oder eigene Songs? Was macht eure Auftritte besonders?]
         </p>
+      </div>
+
+      <div class="card-box">
+        <h2>Die Band</h2>
+        <p>Lerne die Köpfe hinter dem Sound kennen:</p>
+
+        <div class="band-grid">
+          <div class="member-card">
+            <h3>[Name 1]</h3>
+            <div class="member-role">[Instrument / Gesang]</div>
+            <p>[Kurzer Satz über das Bandmitglied oder Lieblings-Funk-Song.]</p>
+          </div>
+
+          <div class="member-card">
+            <h3>[Name 2]</h3>
+            <div class="member-role">[Instrument / Gesang]</div>
+            <p>[Kurzer Satz über das Bandmitglied oder Lieblings-Funk-Song.]</p>
+          </div>
+
+          <div class="member-card">
+            <h3>[Name 3]</h3>
+            <div class="member-role">[Instrument / Gesang]</div>
+            <p>[Kurzer Satz über das Bandmitglied oder Lieblings-Funk-Song.]</p>
+          </div>
+
+          <div class="member-card">
+            <h3>[Name 4]</h3>
+            <div class="member-role">[Instrument / Gesang]</div>
+            <p>[Kurzer Satz über das Bandmitglied oder Lieblings-Funk-Song.]</p>
+          </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 32px;">
+          <button class="btn-cream" onclick="showPage('buchen')">Uns für euren Event buchen</button>
+        </div>
       </div>
     </section>
 
@@ -605,7 +693,7 @@
       <div class="card-box impressum-text">
         <p>
           <strong>Verantwortlich für den Inhalt dieser Website:</strong>
-          Funky al Paka c/o Jérôme Fauster Hirschgartnerweg 24, 8057 Zürich, Schweiz
+          Funky al Paka c/o Jérôme Fauster, Hirschgartnerweg 24, 8057 Zürich, Schweiz
         </p>
         <p>
           <strong>Kontakt &amp; Booking:</strong>
@@ -613,7 +701,7 @@
         </p>
         <p>
           <strong>Bildnachweise &amp; Urheberrecht:</strong>
-          Alle auf dieser Website veröffentlichten Inhalte (Texte, Musik, Logos, Fotos) unterliegen dem Urheberrecht. Logos und Designs: Jéréme Fauster. Bandfotos: [Name des Fotografen / der Fotografin].
+          Alle auf dieser Website veröffentlichten Inhalte (Texte, Musik, Logos, Fotos) unterliegen dem Urheberrecht. Logos und Designs: Jérôme Fauster. Bandfotos: [Name des Fotografen / der Fotografin].
         </p>
         <p>
           <strong>Haftungsausschluss:</strong>
@@ -633,7 +721,6 @@
       'home': 'Funky al Paka',
       'konzerte': 'Konzerte',
       'ueber-uns': 'Über uns',
-      'kontakt': 'Kontakt',
       'newsletter': 'Newsletter',
       'buchen': 'Buchen',
       'impressum': 'Impressum'
