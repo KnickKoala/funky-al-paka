@@ -37,7 +37,7 @@
     .hero-banner {
       position: relative;
       background-color: var(--purple-main);
-      background-image: url("./Funky%20al%20Paka%20Banner.svg");
+      background-image: url("Funky%20al%20Paka%20Banner.svg");
       background-repeat: no-repeat;
       background-size: cover;
       background-position: center;
@@ -361,41 +361,6 @@
       margin-bottom: 14px;
     }
 
-    /* Über uns Grid */
-    .band-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 20px;
-      margin-top: 24px;
-    }
-
-    .member-card {
-      background-color: #181818;
-      border: 1px solid var(--border-dark);
-      border-top: 4px solid var(--purple-main);
-      border-radius: 12px;
-      padding: 20px;
-    }
-
-    .member-card h3 {
-      color: var(--text-white);
-      font-size: 1.15rem;
-      margin-bottom: 4px;
-    }
-
-    .member-role {
-      color: var(--cream);
-      font-size: 0.9rem;
-      font-weight: 600;
-      margin-bottom: 10px;
-    }
-
-    .member-card p {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      margin-bottom: 0;
-    }
-
     /* Konzert-Liste */
     .concert-header {
       display: flex;
@@ -687,114 +652,126 @@
       </div>
     </section>
 
-    <!-- SEITE: NEWSLETTER -->
+    <!-- SEITE: NEWSLETTER (Direktversand über Web3Forms) -->
     <section id="page-newsletter" class="page-section">
       <div class="form-container">
         <h2>Funky Newsletter Anmeldung</h2>
         <p class="form-desc">Melde dich für den Funky al Paka Newsletter an und verpasse keine Konzerte mehr.</p>
 
-        <form onsubmit="sendNewsletterMail(event)">
+        <form id="newsletter-form" onsubmit="submitWeb3Form(event, 'newsletter-form', 'newsletter-status')">
+          <input type="hidden" name="access_key" value="9d3128db-5861-4996-99ae-df226e1ce918">
+          <input type="hidden" name="subject" value="Neue Newsletter-Anmeldung (funky-al-paka.ch)">
+          <input type="hidden" name="from_name" value="Funky al Paka Website">
+          <input type="checkbox" name="botcheck" style="display: none;">
+
           <div class="form-group">
             <label class="field-label" for="nl-vorname">Vorname <span class="required-star">*</span></label>
-            <input type="text" id="nl-vorname" required placeholder="Dein Vorname">
+            <input type="text" id="nl-vorname" name="Vorname" required placeholder="Dein Vorname">
           </div>
 
           <div class="form-group">
             <label class="field-label" for="nl-nachname">Nachname <span class="required-star">*</span></label>
-            <input type="text" id="nl-nachname" required placeholder="Dein Nachname">
+            <input type="text" id="nl-nachname" name="Nachname" required placeholder="Dein Nachname">
           </div>
 
           <div class="form-group">
             <label class="field-label" for="nl-email">E-Mail-Adresse <span class="required-star">*</span></label>
-            <input type="email" id="nl-email" required placeholder="deine@email.ch">
+            <input type="email" id="nl-email" name="E-Mail" required placeholder="deine@email.ch">
           </div>
 
           <div class="form-group">
             <label class="field-label">Wie bist du auf uns aufmerksam geworden?</label>
             <div class="option-list">
-              <label class="option-item"><input type="radio" name="nl-quelle" value="Social Media"> Social Media</label>
-              <label class="option-item"><input type="radio" name="nl-quelle" value="Freunde und Bekannte"> Freunde und Bekannte</label>
-              <label class="option-item"><input type="radio" name="nl-quelle" value="Live-Auftritt / Konzert"> Live-Auftritt / Konzert</label>
-              <label class="option-item"><input type="radio" name="nl-quelle" value="Musikstreaming-Dienst"> Musikstreaming-Dienst</label>
-              <label class="option-item"><input type="radio" name="nl-quelle" value="Suchmaschine"> Suchmaschine</label>
-              <label class="option-item"><input type="radio" name="nl-quelle" value="Plakat / Flyer"> Plakat / Flyer</label>
-              <label class="option-item"><input type="radio" name="nl-quelle" value="Sonstiges"> Sonstiges</label>
+              <label class="option-item"><input type="radio" name="Quelle" value="Social Media"> Social Media</label>
+              <label class="option-item"><input type="radio" name="Quelle" value="Freunde und Bekannte"> Freunde und Bekannte</label>
+              <label class="option-item"><input type="radio" name="Quelle" value="Live-Auftritt / Konzert"> Live-Auftritt / Konzert</label>
+              <label class="option-item"><input type="radio" name="Quelle" value="Musikstreaming-Dienst"> Musikstreaming-Dienst</label>
+              <label class="option-item"><input type="radio" name="Quelle" value="Suchmaschine"> Suchmaschine</label>
+              <label class="option-item"><input type="radio" name="Quelle" value="Plakat / Flyer"> Plakat / Flyer</label>
+              <label class="option-item"><input type="radio" name="Quelle" value="Sonstiges"> Sonstiges</label>
             </div>
           </div>
 
-          <button type="submit" class="btn-cream">Per E-Mail anmelden</button>
+          <button type="submit" class="btn-cream">Jetzt anmelden</button>
+          <p id="newsletter-status" style="margin-top: 16px; font-weight: 600;"></p>
         </form>
       </div>
     </section>
 
-    <!-- SEITE: BUCHEN -->
+    <!-- SEITE: BUCHEN (Direktversand über Web3Forms) -->
     <section id="page-buchen" class="page-section">
       <div class="form-container">
         <h2>Buchungsanfrage Funky al Paka</h2>
         <p class="form-desc">Füllen Sie dieses Formular aus, um die Band Funky al Paka für Ihre Veranstaltung anzufragen.</p>
 
-        <form onsubmit="sendBookingMail(event)">
+        <form id="booking-form" onsubmit="submitWeb3Form(event, 'booking-form', 'booking-status')">
+          <input type="hidden" name="access_key" value="9d3128db-5861-4996-99ae-df226e1ce918">
+          <input type="hidden" name="subject" value="Neue Buchungsanfrage (funky-al-paka.ch)">
+          <input type="hidden" name="from_name" value="Funky al Paka Booking">
+          <input type="checkbox" name="botcheck" style="display: none;">
+
           <div class="form-group">
             <label class="field-label" for="bk-name">Vollständiger Name <span class="required-star">*</span></label>
-            <input type="text" id="bk-name" required placeholder="Vor- und Nachname">
+            <input type="text" id="bk-name" name="Name" required placeholder="Vor- und Nachname">
           </div>
 
           <div class="form-group">
             <label class="field-label" for="bk-email">E-Mail-Adresse <span class="required-star">*</span></label>
-            <input type="email" id="bk-email" required placeholder="ihre@email.ch">
+            <input type="email" id="bk-email" name="E-Mail" required placeholder="ihre@email.ch">
           </div>
 
           <div class="form-group">
             <label class="field-label" for="bk-tel">Telefonnummer</label>
-            <input type="tel" id="bk-tel" placeholder="+41 79 000 00 00">
+            <input type="tel" id="bk-tel" name="Telefon" placeholder="+41 79 000 00 00">
           </div>
 
           <div class="form-group">
             <label class="field-label">Art der Veranstaltung <span class="required-star">*</span></label>
             <div class="option-list">
-              <label class="option-item"><input type="radio" name="bk-art" value="Hochzeit" required> Hochzeit</label>
-              <label class="option-item"><input type="radio" name="bk-art" value="Firmenfeier"> Firmenfeier</label>
-              <label class="option-item"><input type="radio" name="bk-art" value="Geburtstag"> Geburtstag</label>
-              <label class="option-item"><input type="radio" name="bk-art" value="Öffentliches Konzert"> Öffentliches Konzert</label>
-              <label class="option-item"><input type="radio" name="bk-art" value="Sonstiges"> Sonstiges</label>
+              <label class="option-item"><input type="radio" name="Veranstaltungsart" value="Hochzeit" required> Hochzeit</label>
+              <label class="option-item"><input type="radio" name="Veranstaltungsart" value="Firmenfeier"> Firmenfeier</label>
+              <label class="option-item"><input type="radio" name="Veranstaltungsart" value="Geburtstag"> Geburtstag</label>
+              <label class="option-item"><input type="radio" name="Veranstaltungsart" value="Öffentliches Konzert"> Öffentliches Konzert</label>
+              <label class="option-item"><input type="radio" name="Veranstaltungsart" value="Sonstiges"> Sonstiges</label>
             </div>
           </div>
 
           <div class="form-group">
             <label class="field-label" for="bk-datum">Datum der Veranstaltung <span class="required-star">*</span></label>
-            <input type="date" id="bk-datum" required>
+            <input type="date" id="bk-datum" name="Datum" required>
           </div>
 
           <div class="form-group">
             <label class="field-label" for="bk-zeit">Ungefähre Startzeit des Auftritts <span class="required-star">*</span></label>
-            <input type="time" id="bk-zeit" required>
+            <input type="time" id="bk-zeit" name="Startzeit" required>
           </div>
 
           <div class="form-group">
             <label class="field-label" for="bk-ort">Veranstaltungsort <span class="required-star">*</span></label>
-            <input type="text" id="bk-ort" required placeholder="Lokalität, PLZ und Ort">
+            <input type="text" id="bk-ort" name="Veranstaltungsort" required placeholder="Lokalität, PLZ und Ort">
           </div>
 
           <div class="form-group">
             <label class="field-label">Welche Ausstattung ist vor Ort vorhanden?</label>
             <div class="option-list">
-              <label class="option-item"><input type="checkbox" name="bk-tech" value="Schlagzeug"> Schlagzeug</label>
-              <label class="option-item"><input type="checkbox" name="bk-tech" value="Bühne mit Beleuchtung"> Bühne mit Beleuchtung</label>
-              <label class="option-item"><input type="checkbox" name="bk-tech" value="Mikrofone"> Mikrofone</label>
-              <label class="option-item"><input type="checkbox" name="bk-tech" value="Nichts davon"> Nichts davon</label>
+              <label class="option-item"><input type="checkbox" name="Ausstattung" value="Schlagzeug"> Schlagzeug</label>
+              <label class="option-item"><input type="checkbox" name="Ausstattung" value="Bühne mit Beleuchtung"> Bühne mit Beleuchtung</label>
+              <label class="option-item"><input type="checkbox" name="Ausstattung" value="Mikrofone"> Mikrofone</label>
+              <label class="option-item"><input type="checkbox" name="Ausstattung" value="Nichts davon"> Nichts davon</label>
               <div class="inline-other">
-                <label class="option-item"><input type="checkbox" id="bk-tech-other-check"> Sonstiges:</label>
-                <input type="text" id="bk-tech-other-text" placeholder="Weitere Technik...">
+                <label class="option-item"><input type="checkbox" name="Ausstattung" value="Sonstiges"> Sonstiges:</label>
+                <input type="text" name="Ausstattung_Sonstiges" placeholder="Weitere Technik...">
               </div>
             </div>
           </div>
 
           <div class="form-group">
             <label class="field-label" for="bk-wuensche">Besondere Wünsche oder Anmerkungen</label>
-            <textarea id="bk-wuensche" rows="4" placeholder="Ablauf, gewünschte Spielzeit, Musikwünsche..."></textarea>
+            <textarea id="bk-wuensche" name="Wuensche" rows="4" placeholder="Ablauf, gewünschte Spielzeit, Musikwünsche..."></textarea>
           </div>
 
-          <button type="submit" class="btn-cream">Buchungsanfrage per E-Mail senden</button>
+          <button type="submit" class="btn-cream">Buchungsanfrage absenden</button>
+          <p id="booking-status" style="margin-top: 16px; font-weight: 600;"></p>
         </form>
       </div>
     </section>
@@ -852,60 +829,41 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function sendNewsletterMail(event) {
+    async function submitWeb3Form(event, formId, statusId) {
       event.preventDefault();
-      const vorname = document.getElementById('nl-vorname').value.trim();
-      const nachname = document.getElementById('nl-nachname').value.trim();
-      const email = document.getElementById('nl-email').value.trim();
-      const quelleRadio = document.querySelector('input[name="nl-quelle"]:checked');
-      const quelle = quelleRadio ? quelleRadio.value : 'Keine Angabe';
+      const form = document.getElementById(formId);
+      const status = document.getElementById(statusId);
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const originalBtnText = submitBtn.textContent;
 
-      const subject = encodeURIComponent('Funky Newsletter Anmeldung: ' + vorname + ' ' + nachname);
-      const body = encodeURIComponent(
-        'Neue Newsletter-Anmeldung über funky-al-paka.ch:\n\n' +
-        'Vorname: ' + vorname + '\n' +
-        'Nachname: ' + nachname + '\n' +
-        'E-Mail-Adresse: ' + email + '\n' +
-        'Aufmerksam geworden über: ' + quelle + '\n'
-      );
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Wird gesendet...';
+      status.textContent = '';
 
-      window.location.href = 'mailto:jerome.fauster@gmx.ch?subject=' + subject + '&body=' + body;
-    }
+      const formData = new FormData(form);
 
-    function sendBookingMail(event) {
-      event.preventDefault();
-      const name = document.getElementById('bk-name').value.trim();
-      const email = document.getElementById('bk-email').value.trim();
-      const tel = document.getElementById('bk-tel').value.trim() || 'Keine Angabe';
-      const artRadio = document.querySelector('input[name="bk-art"]:checked');
-      const art = artRadio ? artRadio.value : 'Keine Angabe';
-      const datum = document.getElementById('bk-datum').value;
-      const zeit = document.getElementById('bk-zeit').value;
-      const ort = document.getElementById('bk-ort').value.trim();
-      const wuensche = document.getElementById('bk-wuensche').value.trim() || 'Keine';
+      try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          body: formData
+        });
+        const result = await response.json();
 
-      const checkedTech = Array.from(document.querySelectorAll('input[name="bk-tech"]:checked')).map(cb => cb.value);
-      if (document.getElementById('bk-tech-other-check').checked) {
-        const otherVal = document.getElementById('bk-tech-other-text').value.trim();
-        checkedTech.push(otherVal ? 'Sonstiges: ' + otherVal : 'Sonstiges');
+        if (result.success) {
+          status.style.color = '#8ce99a';
+          status.textContent = 'Vielen Dank! Deine Nachricht wurde erfolgreich an Funky al Paka gesendet.';
+          form.reset();
+        } else {
+          status.style.color = '#ff6b6b';
+          status.textContent = 'Fehler beim Senden. Bitte versuche es erneut oder schreibe direkt an jerome.fauster@gmx.ch.';
+        }
+      } catch (error) {
+        status.style.color = '#ff6b6b';
+        status.textContent = 'Verbindungsfehler. Bitte prüfe deine Internetverbindung.';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalBtnText;
       }
-      const ausstattung = checkedTech.length > 0 ? checkedTech.join(', ') : 'Keine Angabe';
-
-      const subject = encodeURIComponent('Buchungsanfrage Funky al Paka – ' + datum + ' (' + name + ')');
-      const body = encodeURIComponent(
-        'Neue Buchungsanfrage über funky-al-paka.ch:\n\n' +
-        'Vollständiger Name: ' + name + '\n' +
-        'E-Mail-Adresse: ' + email + '\n' +
-        'Telefonnummer: ' + tel + '\n' +
-        'Art der Veranstaltung: ' + art + '\n' +
-        'Datum der Veranstaltung: ' + datum + '\n' +
-        'Ungefähre Startzeit: ' + zeit + '\n' +
-        'Veranstaltungsort: ' + ort + '\n' +
-        'Vorhandene Ausstattung: ' + ausstattung + '\n' +
-        'Besondere Wünsche / Anmerkungen:\n' + wuensche + '\n'
-      );
-
-      window.location.href = 'mailto:jerome.fauster@gmx.ch?subject=' + subject + '&body=' + body;
     }
   </script>
 </body>
