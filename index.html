@@ -167,6 +167,130 @@
       transform: translateY(-1px);
     }
 
+    /* Interaktives Bandfoto */
+    .interactive-band-wrapper {
+      position: relative;
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border-dark);
+      background-color: #000;
+      margin-bottom: 12px;
+    }
+
+    .band-base-photo {
+      display: block;
+      width: 100%;
+      height: auto;
+      transition: filter 0.35s ease, opacity 0.35s ease;
+    }
+
+    /* Wenn irgendeine Person gehovert wird, verblasst das Basisbild */
+    .interactive-band-wrapper:has(.person-hotspot:hover) .band-base-photo {
+      filter: brightness(0.4) grayscale(30%);
+    }
+
+    /* Freigestellte Personen-Ebene (gleiche Abmessungen wie Basisbild) */
+    .person-cutout {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      transform-origin: center bottom;
+      z-index: 2;
+    }
+
+    /* Unsichtbare Klick-/Hover-Fläche über der jeweiligen Person */
+    .person-hotspot {
+      position: absolute;
+      z-index: 4;
+      cursor: pointer;
+    }
+
+    /* Beim Hover: Cutout einblenden und leicht vergrössern */
+    .person-hotspot:hover + .person-cutout {
+      opacity: 1;
+      transform: scale(1.05);
+    }
+
+    /* Infobox für die gehoverte Person */
+    .person-tooltip {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      background: rgba(18, 18, 18, 0.92);
+      border: 1px solid var(--purple-main);
+      border-left: 5px solid var(--purple-main);
+      border-radius: 12px;
+      padding: 14px 22px;
+      width: min(90%, 440px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 5;
+      text-align: left;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+    }
+
+    .person-hotspot:hover ~ .person-tooltip {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .person-tooltip h3 {
+      color: var(--cream);
+      font-size: 1.1rem;
+      margin-bottom: 2px;
+    }
+
+    .person-tooltip .role {
+      color: var(--purple-main);
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+    }
+
+    .person-tooltip p {
+      color: var(--text-white);
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    /* Galerie mit Untertiteln */
+    .photo-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .gallery-item {
+      background-color: #181818;
+      border: 1px solid var(--border-dark);
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 0;
+    }
+
+    .gallery-item img {
+      display: block;
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .gallery-item figcaption {
+      padding: 12px 16px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border-dark);
+    }
+    
     /* Main Content & Pages */
     main {
       flex: 1;
@@ -520,43 +644,48 @@
         <p>
           Wir sind <strong>Funky al Paka</strong> aus dem Raum Zürich/Winterthur – eine junge, energiegeladene Live-Band mit einer grossen Portion Groove, Spielfreude und Funk im Blut.
         </p>
-        <p>
-          [Hier euren eigenen Bandtext einfügen: Wann habt ihr euch gegründet? Welche Songs/Stile spielt ihr – z. B. Funk, Soul, Disco, Pop-Klassiker oder eigene Songs? Was macht eure Auftritte besonders?]
+        <p style="font-size: 0.9rem; color: var(--cream);">
+          Fahre mit der Maus über uns auf dem Foto, um die Bandmitglieder kennenzulernen:
         </p>
+
+        <!-- Interaktives Gruppenfoto -->
+        <div class="interactive-band-wrapper">
+          <img class="band-base-photo" src="bandfoto.jpg" alt="Funky al Paka Bandfoto">
+
+          <!-- PERSON 1 (Positionen left/top/width/height in % an euer Foto anpassen) -->
+          <div class="person-hotspot" style="left: 10%; top: 15%; width: 20%; height: 75%;"></div>
+          <img class="person-cutout" src="person1.png" alt="Person 1">
+          <div class="person-tooltip">
+            <h3>Jérôme</h3>
+            <div class="role">Instrument / Gesang</div>
+            <p>Kurzer Beschreibungstext zu dieser Person und ihrem Funk-Vibe.</p>
+          </div>
+
+          <!-- PERSON 2 -->
+          <div class="person-hotspot" style="left: 32%; top: 15%; width: 20%; height: 75%;"></div>
+          <img class="person-cutout" src="person2.png" alt="Person 2">
+          <div class="person-tooltip">
+            <h3>Name 2</h3>
+            <div class="role">Instrument / Gesang</div>
+            <p>Kurzer Beschreibungstext zu dieser Person.</p>
+          </div>
+
+          <!-- Weitere Personen nach demselben Muster kopieren -->
+        </div>
       </div>
 
+      <!-- Bilder mit Untertiteln -->
       <div class="card-box">
-        <h2>Die Band</h2>
-        <p>Lerne die Köpfe hinter dem Sound kennen:</p>
-
-        <div class="band-grid">
-          <div class="member-card">
-            <h3>[Name 1]</h3>
-            <div class="member-role">[Instrument / Gesang]</div>
-            <p>[Kurzer Satz über das Bandmitglied oder Lieblings-Funk-Song.]</p>
-          </div>
-
-          <div class="member-card">
-            <h3>[Name 2]</h3>
-            <div class="member-role">[Instrument / Gesang]</div>
-            <p>[Kurzer Satz über das Bandmitglied oder Lieblings-Funk-Song.]</p>
-          </div>
-
-          <div class="member-card">
-            <h3>[Name 3]</h3>
-            <div class="member-role">[Instrument / Gesang]</div>
-            <p>[Kurzer Satz über das Bandmitglied oder Lieblings-Funk-Song.]</p>
-          </div>
-
-          <div class="member-card">
-            <h3>[Name 4]</h3>
-            <div class="member-role">[Instrument / Gesang]</div>
-            <p>[Kurzer Satz über das Bandmitglied oder Lieblings-Funk-Song.]</p>
-          </div>
-        </div>
-
-        <div style="text-align: center; margin-top: 32px;">
-          <button class="btn-cream" onclick="showPage('buchen')">Uns für euren Event buchen</button>
+        <h2>Eindrücke &amp; Live-Momente</h2>
+        <div class="photo-gallery">
+          <figure class="gallery-item">
+            <img src="foto1.jpg" alt="Auftritt im Neumarkt">
+            <figcaption>Live-Session im Neumarkt Winterthur – volle Hütte und beste Stimmung.</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="foto2.jpg" alt="Proberaum">
+            <figcaption>Im Proberaum beim Feinschliff an neuen Funk-Grooves.</figcaption>
+          </figure>
         </div>
       </div>
     </section>
