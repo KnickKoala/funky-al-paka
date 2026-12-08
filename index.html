@@ -326,26 +326,19 @@
       position: relative;
       width: 100%;
       height: 170px;
-      background-color: #121212;
-      border: 1px solid var(--border-dark);
+      background-color: #000000;
       border-radius: 12px;
       overflow: hidden;
       margin-bottom: 36px;
     }
 
-    #running-alpaka {
+    .running-alpaka {
       position: absolute;
       left: 0;
       top: 50%;
       transform: translateY(-50%);
       height: 130px;
       width: auto;
-      opacity: 1;
-      transition: opacity 0.25s ease-in-out;
-    }
-
-    #running-alpaka.fade-out {
-      opacity: 0;
     }
 
     /* Konzert-Liste */
@@ -563,7 +556,8 @@
       </div>
 
       <div class="alpaka-stage" id="alpaka-stage">
-        <img id="running-alpaka" src="alpaka.gif" alt="Rennendes Alpaka">
+        <img class="running-alpaka" id="alpaka-1" src="alpaka.gif" alt="Rennendes Alpaka">
+        <img class="running-alpaka" id="alpaka-2" src="alpaka.gif" alt="" aria-hidden="true">
       </div>
 
     <!-- SEITE: KONZERTE -->
@@ -850,35 +844,36 @@
         submitBtn.textContent = originalBtnText;
       }
     }
-    // Alpaka-Schritt-Animation (1 Sekunde laufen -> ausblenden -> 7mm nach rechts -> einblenden)
+// Nahtlose Alpaka-Animation: 1 Sekunde laufen -> harter Cut 7mm nach rechts -> Wrap-Around über die Ränder
     (function startAlpakaAnimation() {
       const stage = document.getElementById('alpaka-stage');
-      const alpaka = document.getElementById('running-alpaka');
-      if (!stage || !alpaka) return;
+      const a1 = document.getElementById('alpaka-1');
+      const a2 = document.getElementById('alpaka-2');
+      if (!stage || !a1 || !a2) return;
 
-      // 7mm exakt in Pixel umrechnen (1 inch = 25.4mm = 96px -> 7mm ≈ 26.5px)
-      const stepPx = (7 / 25.4) * 96;
+      const stepPx = (7 / 25.4) * 96; // Exakt 7mm in Pixeln
       let currentX = 0;
 
+      function updatePositions() {
+        const stageWidth = stage.clientWidth;
+        if (stageWidth === 0) return;
+
+        // Position immer innerhalb der Bühnenbreite (0 bis stageWidth) halten
+        currentX = ((currentX % stageWidth) + stageWidth) % stageWidth;
+
+        // Erstes Alpaka an aktueller Position, zweites exakt eine Bühnenbreite links davon
+        a1.style.left = currentX + 'px';
+        a2.style.left = (currentX - stageWidth) + 'px';
+      }
+
+      // Startposition direkt beim Laden setzen
+      updatePositions();
+      window.addEventListener('resize', updatePositions);
+
       setInterval(() => {
-        // 1. Ausblenden starten
-        alpaka.classList.add('fade-out');
-
-        // 2. Nach dem Ausblenden (250ms) Position um 7mm verschieben & wieder einblenden
-        setTimeout(() => {
-          const maxRight = stage.clientWidth - alpaka.offsetWidth;
-          currentX += stepPx;
-
-          // Wenn rechts angekommen -> wieder ganz links starten
-          if (currentX > maxRight) {
-            currentX = 0;
-          }
-
-          alpaka.style.left = currentX + 'px';
-          alpaka.classList.remove('fade-out');
-        }, 250);
-
-      }, 1000); // Alle 1000ms (1 Sekunde) ausführen
+        currentX += stepPx;
+        updatePositions();
+      }, 1000); // Alle 1000ms (1 Sekunde) um 7mm versetzen
     })();
   </script>
 </body>
