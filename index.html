@@ -386,7 +386,24 @@
     .alpaka-stage.game-active #close-alpaka-game {
       display: block;
     }
+    .card-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-dark);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+    }
 
+    .card-box h2 {
+      color: var(--cream);
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+    }
+
+    .card-box p {
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
     /* Konzert-Liste */
     .concert-header {
       display: flex;
@@ -607,7 +624,8 @@
         <button id="close-alpaka-game" type="button" title="Zurück zur normalen Ansicht">✕ Beenden</button>
         <canvas id="alpaka-game-canvas"></canvas>
       </div>
-
+    </section>
+    
     <!-- SEITE: KONZERTE -->
     <section id="page-konzerte" class="page-section">
       <div class="concert-header">
