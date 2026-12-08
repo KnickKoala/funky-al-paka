@@ -321,7 +321,7 @@
       margin-bottom: 36px;
     }
 
-/* Breiter Bereich für das animierte Alpaka */
+/* Breiter Bereich für das animierte Alpaka & Easter-Egg Mini-Game */
     .alpaka-stage {
       position: relative;
       width: 100%;
@@ -330,6 +330,12 @@
       border-radius: 12px;
       overflow: hidden;
       margin-bottom: 36px;
+      user-select: none;
+    }
+
+    .alpaka-stage.game-active {
+      border: 1px solid var(--purple-main);
+      height: 220px;
     }
 
     .running-alpaka {
@@ -339,6 +345,46 @@
       transform: translateY(-50%);
       height: 130px;
       width: auto;
+      cursor: pointer;
+    }
+
+    #alpaka-game-canvas {
+      display: none;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    .alpaka-stage.game-active .running-alpaka {
+      display: none;
+    }
+
+    .alpaka-stage.game-active #alpaka-game-canvas {
+      display: block;
+    }
+
+    #close-alpaka-game {
+      display: none;
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      background: rgba(18, 18, 18, 0.85);
+      color: var(--cream);
+      border: 1px solid var(--border-dark);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    #close-alpaka-game:hover {
+      border-color: var(--purple-main);
+    }
+
+    .alpaka-stage.game-active #close-alpaka-game {
+      display: block;
     }
 
     /* Konzert-Liste */
@@ -558,6 +604,8 @@
       <div class="alpaka-stage" id="alpaka-stage">
         <img class="running-alpaka" id="alpaka-1" src="alpaka.gif" alt="Rennendes Alpaka">
         <img class="running-alpaka" id="alpaka-2" src="alpaka.gif" alt="" aria-hidden="true">
+        <button id="close-alpaka-game" type="button" title="Zurück zur normalen Ansicht">✕ Beenden</button>
+        <canvas id="alpaka-game-canvas"></canvas>
       </div>
 
     <!-- SEITE: KONZERTE -->
@@ -844,36 +892,265 @@
         submitBtn.textContent = originalBtnText;
       }
     }
-// Nahtlose Alpaka-Animation: 1 Sekunde laufen -> harter Cut 7mm nach rechts -> Wrap-Around über die Ränder
-    (function startAlpakaAnimation() {
+// Nahtlose Alpaka-Animation + 6-Klick Easter-Egg Mini-Game
+    (function initAlpakaStage() {
       const stage = document.getElementById('alpaka-stage');
       const a1 = document.getElementById('alpaka-1');
       const a2 = document.getElementById('alpaka-2');
-      if (!stage || !a1 || !a2) return;
+      const canvas = document.getElementById('alpaka-game-canvas');
+      const closeBtn = document.getElementById('close-alpaka-game');
+      if (!stage || !a1 || !a2 || !canvas) return;
 
+      const ctx = canvas.getContext('2d');
       const stepPx = (7 / 25.4) * 96; // Exakt 7mm in Pixeln
       let currentX = 0;
+      let clickCount = 0;
+      let clickResetTimer = null;
+      let gameActive = false;
+      let animFrameId = null;
 
+      // 1. Normale Wrap-Around-Animation (1s laufen -> harter Cut 7mm nach rechts)
       function updatePositions() {
         const stageWidth = stage.clientWidth;
         if (stageWidth === 0) return;
-
-        // Position immer innerhalb der Bühnenbreite (0 bis stageWidth) halten
         currentX = ((currentX % stageWidth) + stageWidth) % stageWidth;
-
-        // Erstes Alpaka an aktueller Position, zweites exakt eine Bühnenbreite links davon
         a1.style.left = currentX + 'px';
         a2.style.left = (currentX - stageWidth) + 'px';
       }
 
-      // Startposition direkt beim Laden setzen
       updatePositions();
-      window.addEventListener('resize', updatePositions);
+      window.addEventListener('resize', () => {
+        updatePositions();
+        if (gameActive) resizeCanvas();
+      });
 
       setInterval(() => {
+        if (gameActive) return;
         currentX += stepPx;
         updatePositions();
-      }, 1000); // Alle 1000ms (1 Sekunde) um 7mm versetzen
+      }, 1000);
+
+      // 2. 6-Klick-Zähler auf das Alpaka
+      function handleAlpakaClick() {
+        clickCount++;
+        clearTimeout(clickResetTimer);
+        // Setzt Zähler nach 3 Sekunden Pause zurück, falls man nicht 6x geklickt hat
+        clickResetTimer = setTimeout(() => { clickCount = 0; }, 3000);
+
+        if (clickCount >= 6) {
+          clickCount = 0;
+          startGame();
+        }
+      }
+
+      a1.addEventListener('click', handleAlpakaClick);
+      a2.addEventListener('click', handleAlpakaClick);
+
+      // 3. Dino-Style Mini-Game
+      let player, obstacles, score, highScore, speed, gameOver, frameCounter;
+      highScore = Number(localStorage.getItem('funkyAlpakaHighscore') || 0);
+
+      function resizeCanvas() {
+        canvas.width = stage.clientWidth;
+        canvas.height = stage.clientHeight;
+      }
+
+      function resetGameState() {
+        const groundY = canvas.height - 26;
+        player = {
+          x: 54,
+          y: groundY - 64,
+          w: 56,
+          h: 64,
+          vy: 0,
+          gravity: 0.72,
+          jumpForce: -13.2,
+          grounded: true
+        };
+        obstacles = [];
+        score = 0;
+        speed = 5.5;
+        gameOver = false;
+        frameCounter = 0;
+      }
+
+      function jump() {
+        if (!gameActive) return;
+        if (gameOver) {
+          resetGameState();
+          return;
+        }
+        if (player.grounded) {
+          player.vy = player.jumpForce;
+          player.grounded = false;
+        }
+      }
+
+      function spawnObstacle() {
+        const groundY = canvas.height - 26;
+        const isTall = Math.random() > 0.45;
+        const w = isTall ? 24 : 34;
+        const h = isTall ? 44 : 28;
+        obstacles.push({
+          x: canvas.width + 20,
+          y: groundY - h,
+          w: w,
+          h: h,
+          type: isTall ? 'mic' : 'amp'
+        });
+      }
+
+      function drawObstacle(obs) {
+        ctx.fillStyle = '#946bff';
+        if (obs.type === 'amp') {
+          // Gitarren-/Bass-Verstärker
+          ctx.fillRect(obs.x, obs.y, obs.w, obs.h);
+          ctx.strokeStyle = '#fff7d4';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(obs.x + 3, obs.y + 3, obs.w - 6, obs.h - 6);
+          ctx.beginPath();
+          ctx.arc(obs.x + obs.w / 2, obs.y + obs.h / 2 + 2, 7, 0, Math.PI * 2);
+          ctx.stroke();
+        } else {
+          // Mikrofonständer
+          ctx.fillRect(obs.x + obs.w / 2 - 2, obs.y + 10, 4, obs.h - 10);
+          ctx.fillRect(obs.x + 4, obs.y + obs.h - 4, obs.w - 8, 4);
+          ctx.fillStyle = '#fff7d4';
+          ctx.beginPath();
+          ctx.arc(obs.x + obs.w / 2, obs.y + 7, 6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function gameLoop() {
+        if (!gameActive) return;
+
+        const groundY = canvas.height - 26;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Bodenlinie
+        ctx.strokeStyle = '#946bff';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(0, groundY);
+        ctx.lineTo(canvas.width, groundY);
+        ctx.stroke();
+
+        // Boden-Groove-Punkte
+        ctx.fillStyle = '#4a4a4a';
+        for (let i = 0; i < canvas.width; i += 40) {
+          const dotX = (i - ((frameCounter * speed) % 40) + canvas.width) % canvas.width;
+          ctx.fillRect(dotX, groundY + 8, 6, 2);
+        }
+
+        if (!gameOver) {
+          frameCounter++;
+          score += 0.15;
+          speed = 5.5 + Math.floor(score / 100) * 0.6;
+
+          // Sprung-Physik
+          player.vy += player.gravity;
+          player.y += player.vy;
+          if (player.y >= groundY - player.h) {
+            player.y = groundY - player.h;
+            player.vy = 0;
+            player.grounded = true;
+          }
+
+          // Hindernisse spawnen
+          const minGap = Math.max(55, 95 - Math.floor(score / 80) * 4);
+          if (frameCounter % minGap === 0 && Math.random() > 0.25) {
+            spawnObstacle();
+          }
+
+          // Hindernisse bewegen & Kollision prüfen (mit etwas fairer Toleranz)
+          for (let i = obstacles.length - 1; i >= 0; i--) {
+            const obs = obstacles[i];
+            obs.x -= speed;
+            drawObstacle(obs);
+
+            const hitX = player.x + 12 < obs.x + obs.w - 4 && player.x + player.w - 12 > obs.x + 4;
+            const hitY = player.y + 8 < obs.y + obs.h && player.y + player.h - 4 > obs.y + 4;
+
+            if (hitX && hitY) {
+              gameOver = true;
+              const finalScore = Math.floor(score);
+              if (finalScore > highScore) {
+                highScore = finalScore;
+                localStorage.setItem('funkyAlpakaHighscore', highScore);
+              }
+            }
+
+            if (obs.x + obs.w < 0) {
+              obstacles.splice(i, 1);
+            }
+          }
+        } else {
+          obstacles.forEach(drawObstacle);
+        }
+
+        // Alpaka zeichnen
+        ctx.drawImage(a1, player.x, player.y, player.w, player.h);
+
+        // Punktestand oben links
+        ctx.fillStyle = '#fff7d4';
+        ctx.font = 'bold 14px monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText(`HI ${String(highScore).padStart(5, '0')}   ${String(Math.floor(score)).padStart(5, '0')}`, 16, 24);
+
+        // Game-Over-Anzeige
+        if (gameOver) {
+          ctx.fillStyle = 'rgba(0, 0, 0, 0.65)';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+          ctx.fillStyle = '#fff7d4';
+          ctx.font = 'bold 20px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('FUNK UNTERBROCHEN!', canvas.width / 2, canvas.height / 2 - 8);
+
+          ctx.fillStyle = '#946bff';
+          ctx.font = '600 14px sans-serif';
+          ctx.fillText('Leertaste oder Tippen für neuen Versuch', canvas.width / 2, canvas.height / 2 + 18);
+        }
+
+        animFrameId = requestAnimationFrame(gameLoop);
+      }
+
+      function startGame() {
+        gameActive = true;
+        stage.classList.add('game-active');
+        resizeCanvas();
+        resetGameState();
+        cancelAnimationFrame(animFrameId);
+        gameLoop();
+      }
+
+      function stopGame() {
+        gameActive = false;
+        stage.classList.remove('game-active');
+        cancelAnimationFrame(animFrameId);
+        updatePositions();
+      }
+
+      closeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        stopGame();
+      });
+
+      canvas.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        jump();
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (!gameActive) return;
+        if (e.code === 'Space' || e.code === 'ArrowUp') {
+          e.preventDefault();
+          jump();
+        } else if (e.code === 'Escape') {
+          stopGame();
+        }
+      });
     })();
   </script>
 </body>
