@@ -211,10 +211,11 @@
       cursor: pointer;
     }
 
-    /* Beim Hover: Cutout einblenden und leicht vergrössern */
+    /* Beim Hover: Cutout einblenden (OHNE Vergrössern) */
     .person-hotspot:hover + .person-cutout {
       opacity: 1;
-      transform: scale(1.05);
+      transform: none;
+    }
     }
 
     /* Infobox für die gehoverte Person */
@@ -237,7 +238,7 @@
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
     }
 
-    .person-hotspot:hover ~ .person-tooltip {
+      .person-hotspot:hover + .person-cutout + .person-tooltip {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
