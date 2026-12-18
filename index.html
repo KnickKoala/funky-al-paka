@@ -538,7 +538,130 @@
       min-width: 180px;
       padding: 7px 10px;
     }
+/* ===== SMARTPHONE-OPTIMIERUNG (bis 768px Breite) ===== */
+    @media (max-width: 768px) {
+      /* Banner & Navigation kompakter */
+      .hero-banner {
+        min-height: 240px;
+        padding: 14px 16px 30px;
+      }
 
+      .topbar {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .brand {
+        font-size: 1.05rem;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 8px 14px;
+      }
+
+      nav a {
+        font-size: 0.88rem;
+        padding: 2px 4px;
+      }
+
+      .hero-center {
+        padding-top: 16px;
+      }
+
+      .hero-center h1 {
+        font-size: 2.3rem;
+        margin-bottom: 10px;
+      }
+
+      /* Hauptbereich & Karten */
+      main {
+        padding: 20px 14px 40px;
+      }
+
+      .card-box,
+      .form-container {
+        padding: 18px 16px;
+        border-radius: 12px;
+      }
+
+      .three-col-buttons {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+
+      .btn-cream {
+        width: 100%;
+        padding: 12px 18px;
+        font-size: 0.95rem;
+      }
+
+      /* Alpaka-Animation & Game handlicher */
+      .alpaka-stage {
+        height: 120px;
+        margin-bottom: 24px;
+      }
+
+      .alpaka-stage.game-active {
+        height: 180px;
+      }
+
+      .running-alpaka {
+        height: 92px;
+      }
+
+      /* Gruppenfoto: Infobox sauber UNTER dem Foto statt darüber */
+      .interactive-band-wrapper {
+        overflow: visible;
+      }
+
+      .person-tooltip {
+        position: static;
+        transform: none !important;
+        width: 100%;
+        margin-top: 10px;
+        display: none;
+        opacity: 1;
+        box-shadow: none;
+        padding: 12px 16px;
+      }
+
+      .person-hotspot:hover + .person-cutout + .person-tooltip {
+        display: block;
+      }
+
+      /* Konzerte sauber untereinander */
+      .concert-item {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 16px;
+        gap: 12px;
+      }
+
+      .concert-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      /* Galerie & Footer */
+      .photo-gallery {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .gallery-item img {
+        height: 190px;
+      }
+
+      footer {
+        padding: 18px 16px;
+        justify-content: center;
+        text-align: center;
+        gap: 10px 20px;
+      }
+    }
     /* Impressum */
     .impressum-text p {
       margin-bottom: 14px;
