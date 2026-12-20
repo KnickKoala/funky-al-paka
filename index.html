@@ -754,24 +754,18 @@
       </div>
     </section>
     
-    <!-- SEITE: KONZERTE -->
+    <!-- SEITE: KONZERTE (automatisch aus konzerte.ics geladen) -->
     <section id="page-konzerte" class="page-section">
       <div class="concert-header">
         <div>
           <h2 style="color: var(--cream); margin-bottom: 4px;">Kommende Konzerte</h2>
           <p style="color: var(--text-muted); font-size: 0.95rem;">Lade unsere Termine direkt in deinen Kalender herunter.</p>
         </div>
-        <a class="btn-cream" href="konzerte.ics" download="Funky_al_Paka_Konzerte.ics">Kalender-Datei (.ics) herunterladen</a>
+        <a class="btn-cream" href="konzerte.ics" download="Funky_al_Paka_Konzerte.ics">Alle Termine (.ics) herunterladen</a>
       </div>
 
-      <!-- Konzert: Donnerstag, 10. Dezember 2026 -->
-      <div class="concert-item">
-        <div>
-          <div class="concert-date">Donnerstag, 10. Dezember 2026 • 20:00 Uhr</div>
-          <div class="concert-details">Funky al Paka – Live im Neumarkt</div>
-          <div class="concert-sub">Ort: Neumarkt, Winterthur</div>
-        </div>
-        <a class="btn-cream" href="konzerte.ics" download="Funky_al_Paka_Konzerte.ics">Zum Kalender hinzufügen</a>
+      <div id="concerts-list">
+        <p style="color: var(--text-muted);">Termine werden geladen...</p>
       </div>
     </section>
 
@@ -1375,6 +1369,100 @@
         }
       });
     })();
+    // Konzerte automatisch aus konzerte.ics auslesen und anzeigen
+    async function loadConcertsFromICS() {
+      const container = document.getElementById('concerts-list');
+      if (!container) return;
+
+      try {
+        // ?t=... verhindert, dass der Browser eine veraltete Version aus dem Cache zeigt
+        const res = await fetch('konzerte.ics?t=' + Date.now());
+        if (!res.ok) throw new Error('konzerte.ics nicht gefunden');
+        const text = await res.text();
+
+        const events = [];
+        const blocks = text.split('BEGIN:VEVENT').slice(1);
+
+        for (const block of blocks) {
+          const getField = (name) => {
+            const match = block.match(new RegExp('^' + name + '(?:;[^:]*)?:(.*)$', 'm'));
+            return match ? match[1].trim().replace(/\\n/g, ' ').replace(/\\,/g, ',') : '';
+          };
+
+          const dtStartRaw = getField('DTSTART');
+          const dtEndRaw = getField('DTEND');
+          const summary = getField('SUMMARY') || 'Funky al Paka – Live';
+          const location = getField('LOCATION') || 'Ort noch offen';
+
+          if (!dtStartRaw) continue;
+
+          const isAllDay = !dtStartRaw.includes('T');
+          const parseIcsDate = (val) => {
+            const y = Number(val.slice(0, 4));
+            const m = Number(val.slice(4, 6)) - 1;
+            const d = Number(val.slice(6, 8));
+            if (val.includes('T')) {
+              const hh = Number(val.slice(9, 11));
+              const mm = Number(val.slice(11, 13));
+              return new Date(y, m, d, hh, mm);
+            }
+            return new Date(y, m, d);
+          };
+
+          const startDate = parseIcsDate(dtStartRaw);
+          const endDate = dtEndRaw ? parseIcsDate(dtEndRaw) : null;
+
+          events.push({ startDate, endDate, isAllDay, summary, location });
+        }
+
+        // Nach Datum sortieren und vergangene Gigs automatisch ausblenden
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        const upcoming = events
+          .filter(ev => ev.startDate >= today)
+          .sort((a, b) => a.startDate - b.startDate);
+
+        if (upcoming.length === 0) {
+          container.innerHTML = '<p style="color: var(--text-muted);">Aktuell sind keine kommenden Konzerte eingetragen. Schau bald wieder vorbei!</p>';
+          return;
+        }
+
+        const dateFmt = new Intl.DateTimeFormat('de-CH', {
+          weekday: 'long',
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric'
+        });
+
+        const timeFmt = (d) =>
+          String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+
+        container.innerHTML = upcoming.map(ev => {
+          let dateLine = dateFmt.format(ev.startDate);
+          if (!ev.isAllDay) {
+            dateLine += ` • ${timeFmt(ev.startDate)}`;
+            if (ev.endDate) dateLine += ` – ${timeFmt(ev.endDate)}`;
+            dateLine += ' Uhr';
+          }
+
+          return `
+            <div class="concert-item">
+              <div>
+                <div class="concert-date">${dateLine}</div>
+                <div class="concert-details">${ev.summary}</div>
+                <div class="concert-sub">Ort: ${ev.location}</div>
+              </div>
+              <a class="btn-cream" href="konzerte.ics" download="Funky_al_Paka_Konzerte.ics">Zum Kalender hinzufügen</a>
+            </div>
+          `;
+        }).join('');
+      } catch (err) {
+        container.innerHTML = '<p style="color: var(--text-muted);">Die Konzertdaten konnten gerade nicht geladen werden.</p>';
+      }
+    }
+
+    loadConcertsFromICS();
   </script>
 </body>
 </html>
