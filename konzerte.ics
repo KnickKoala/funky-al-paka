@@ -5,13 +5,45 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:Funky al Paka Konzerte
 X-WR-TIMEZONE:Europe/Zurich
+
 BEGIN:VEVENT
-UID:konzert-2026-12-10-winterthur@funky-al-paka.ch
-DTSTAMP:20261206T223500Z
-DTSTART:20261210T200000
-DTEND:20261210T223000
-SUMMARY:Funky al Paka – Live im Neumarkt (nur bei gutem Wetter)
-LOCATION:Neumarkt, 8400 Winterthur, Schweiz
-DESCRIPTION:Funky al Paka live im Neumarkt Winterthur! Infos & Booking: https://www.funky-al-paka.ch
+UID:20270319-irchelbar@funky-al-paka.ch
+DTSTAMP:20261220T084200Z
+DTSTART:20270319T180000
+DTEND:20270319T190000
+SUMMARY:Funky al Paka – Live in der Irchelbar
+LOCATION:Irchelbar, Zürich
+DESCRIPTION:Live-Auftritt von Funky al Paka (18:00–19:00 Uhr). Mehr Infos auf https://funky-al-paka.ch
 END:VEVENT
+
+BEGIN:VEVENT
+UID:20270320-planet5@funky-al-paka.ch
+DTSTAMP:20261220T084200Z
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270321
+SUMMARY:Funky al Paka – Bandgig mit der Stadi-Band
+LOCATION:Planet 5, Zürich
+DESCRIPTION:Bandgig im Planet 5 zusammen mit der Stadi-Band (Nachmittag/Abend). Genaue Uhrzeit folgt auf https://funky-al-paka.ch
+END:VEVENT
+
+BEGIN:VEVENT
+UID:20270417-tba@funky-al-paka.ch
+DTSTAMP:20261220T084200Z
+DTSTART;VALUE=DATE:20270417
+DTEND;VALUE=DATE:20270418
+SUMMARY:Funky al Paka – Live
+LOCATION:Noch offen
+DESCRIPTION:Nachmittag/Abend freihalten. Der genaue Ort und die Uhrzeit werden noch bekannt gegeben. Infos: https://funky-al-paka.ch
+END:VEVENT
+
+BEGIN:VEVENT
+UID:20270420-tba@funky-al-paka.ch
+DTSTAMP:20261220T084200Z
+DTSTART:20270420T173000
+DTEND:20270420T220000
+SUMMARY:Funky al Paka – Live
+LOCATION:Noch offen
+DESCRIPTION:Ab 17:30 Uhr. Der genaue Ort wird noch bekannt gegeben. Infos: https://funky-al-paka.ch
+END:VEVENT
+
 END:VCALENDAR
