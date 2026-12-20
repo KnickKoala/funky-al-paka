@@ -790,99 +790,9 @@
           Fahre mit der Maus über uns (oder tippe auf dem Handy), um uns kennenzulernen:
         </p>
 
-        <!-- Interaktives Gruppenfoto mit allen 10 Personen -->
-        <div class="interactive-band-wrapper">
+        <!-- Interaktives Gruppenfoto (Mitglieder werden aus members.json geladen) -->
+        <div class="interactive-band-wrapper" id="band-interactive">
           <img class="band-base-photo" src="CH5A1194-2-Edit.jpg" alt="Funky al Paka Bandfoto">
-
-          <!-- ANDREJ (Vorne links, Altsaxophon, Lederjacke, lila Brille) -->
-          <div class="person-hotspot" style="left: 30%; top: 46%; width: 28%; height: 50%;"></div>
-          <img class="person-cutout" src="Andrej.png" alt="Andrej">
-          <div class="person-tooltip">
-            <h3>Andrej</h3>
-            <div class="role">Altsaxophon</div>
-            <p>Kurzer Beschreibungstext zu Andrej.</p>
-          </div>
-
-          <!-- NILS (Vorne rechts, rotes Shirt, Mikrofon) -->
-          <div class="person-hotspot" style="left: 52%; top: 47%; width: 22%; height: 49%;"></div>
-          <img class="person-cutout" src="Nils.png" alt="Nils">
-          <div class="person-tooltip">
-            <h3>Nils</h3>
-            <div class="role">Gesang</div>
-            <p>Kurzer Beschreibungstext zu Nils.</p>
-          </div>
-
-          <!-- PERSON GANZ LINKS (Baritonsaxophon, gemustertes Hemd - Datei noch ergänzen) -->
-          <div class="person-hotspot" style="left: 15%; top: 35%; width: 17%; height: 43%;"></div>
-          <img class="person-cutout" src="Jerome.png" alt="Jérôme">
-          <div class="person-tooltip">
-            <h3>Name</h3>
-            <div class="role">Baritonsaxophon</div>
-            <p>Kurzer Beschreibungstext.</p>
-          </div>
-
-          <!-- VALENTIN (Mitte sitzend, violetter Pulli, Saxophon) -->
-          <div class="person-hotspot" style="left: 31%; top: 34%; width: 14%; height: 26%;"></div>
-          <img class="person-cutout" src="Valentin.png" alt="Valentin">
-          <div class="person-tooltip">
-            <h3>Valentin</h3>
-            <div class="role">Saxophon</div>
-            <p>Kurzer Beschreibungstext zu Valentin.</p>
-          </div>
-
-          <!-- ISHAN (Mitte stehend, grauer Pulli, Brille, Drumsticks) -->
-          <div class="person-hotspot" style="left: 42%; top: 21%; width: 15%; height: 53%;"></div>
-          <img class="person-cutout" src="Ishan.png" alt="Ishan">
-          <div class="person-tooltip">
-            <h3>Ishan</h3>
-            <div class="role">Drums</div>
-            <p>Kurzer Beschreibungstext zu Ishan.</p>
-          </div>
-
-          <!-- LEANDRA (Rechts stehend an der Reling, grauer Pulli) -->
-          <div class="person-hotspot" style="left: 59%; top: 29%; width: 15%; height: 55%;"></div>
-          <img class="person-cutout" src="Leandra.png" alt="Leandra">
-          <div class="person-tooltip">
-            <h3>Leandra</h3>
-            <div class="role">Instrument / Gesang</div>
-            <p>Kurzer Beschreibungstext zu Leandra.</p>
-          </div>
-
-          <!-- FELIX (Oben links, dunkelblaue Jacke) -->
-          <div class="person-hotspot" style="left: 26%; top: 8%; width: 12%; height: 42%;"></div>
-          <img class="person-cutout" src="Felix.png" alt="Felix">
-          <div class="person-tooltip">
-            <h3>Felix</h3>
-            <div class="role">Instrument / Gesang</div>
-            <p>Kurzer Beschreibungstext zu Felix.</p>
-          </div>
-
-          <!-- MARC (Oben 2. v. links, weinrotes Shirt, Brille) -->
-          <div class="person-hotspot" style="left: 35%; top: 13%; width: 9%; height: 32%;"></div>
-          <img class="person-cutout" src="Marc.png" alt="Marc">
-          <div class="person-tooltip">
-            <h3>Marc</h3>
-            <div class="role">Instrument / Gesang</div>
-            <p>Kurzer Beschreibungstext zu Marc.</p>
-          </div>
-
-          <!-- MICHEL (Oben Mitte, rosa Pulli, Trompete) -->
-          <div class="person-hotspot" style="left: 40%; top: 15%; width: 11%; height: 30%;"></div>
-          <img class="person-cutout" src="Michel.png" alt="Michel">
-          <div class="person-tooltip">
-            <h3>Michel</h3>
-            <div class="role">Trompete</div>
-            <p>Kurzer Beschreibungstext zu Michel.</p>
-          </div>
-
-          <!-- CHRISTIAN (Oben 2. v. rechts, Schiebermütze, Keytar) -->
-          <div class="person-hotspot" style="left: 54%; top: 23%; width: 11%; height: 30%;"></div>
-          <img class="person-cutout" src="Christian.png" alt="Christian">
-          <div class="person-tooltip">
-            <h3>Christian</h3>
-            <div class="role">Keytar / Keyboards</div>
-            <p>Kurzer Beschreibungstext zu Christian.</p>
-          </div>
         </div>
 
         <div style="text-align: center; margin-top: 28px;">
@@ -1488,6 +1398,63 @@
     document.addEventListener('click', () => {
       document.querySelectorAll('.person-hotspot.active').forEach(el => el.classList.remove('active'));
     });
+    // Bandmitglieder automatisch aus members.json laden
+    async function loadBandMembers() {
+      const wrapper = document.getElementById('band-interactive');
+      if (!wrapper) return;
+
+      try {
+        const res = await fetch('members.json?t=' + Date.now());
+        if (!res.ok) throw new Error('members.json nicht gefunden');
+        const members = await res.json();
+
+        members.forEach(m => {
+          // Hotspot
+          const hotspot = document.createElement('div');
+          hotspot.className = 'person-hotspot';
+          hotspot.style.left = m.left;
+          hotspot.style.top = m.top;
+          hotspot.style.width = m.width;
+          hotspot.style.height = m.height;
+
+          // Cutout-Bild
+          const img = document.createElement('img');
+          img.className = 'person-cutout';
+          img.src = m.image;
+          img.alt = m.name;
+
+          // Infobox
+          const tooltip = document.createElement('div');
+          tooltip.className = 'person-tooltip';
+          tooltip.innerHTML = `
+            <h3>${m.name}</h3>
+            <div class="role">${m.role}</div>
+            <p>${m.bio}</p>
+          `;
+
+          // Tap-Unterstützung für iOS Safari & Touch-Geräte
+          hotspot.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isActive = hotspot.classList.contains('active');
+            document.querySelectorAll('.person-hotspot.active').forEach(el => el.classList.remove('active'));
+            if (!isActive) hotspot.classList.add('active');
+          });
+
+          wrapper.appendChild(hotspot);
+          wrapper.appendChild(img);
+          wrapper.appendChild(tooltip);
+        });
+
+        // Auswahl schliessen, wenn man neben das Foto tippt
+        document.addEventListener('click', () => {
+          document.querySelectorAll('.person-hotspot.active').forEach(el => el.classList.remove('active'));
+        });
+      } catch (err) {
+        console.error('Fehler beim Laden der Bandmitglieder:', err);
+      }
+    }
+
+    loadBandMembers();
   </script>
 </body>
 </html>
