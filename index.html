@@ -185,11 +185,25 @@
       transition: filter 0.35s ease, opacity 0.35s ease;
     }
 
-    /* Wenn irgendeine Person gehovert wird, verblasst das Basisbild */
-    .interactive-band-wrapper:has(.person-hotspot:hover) .band-base-photo {
+    /* Wenn eine Person gehovert ODER angetippt wird (.active), verblasst das Basisbild */
+    .interactive-band-wrapper:has(.person-hotspot:hover) .band-base-photo,
+    .interactive-band-wrapper:has(.person-hotspot.active) .band-base-photo {
       filter: brightness(0.4) grayscale(30%);
     }
 
+    /* Cutout einblenden (OHNE Vergrössern) */
+    .person-hotspot:hover + .person-cutout,
+    .person-hotspot.active + .person-cutout {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Nur den direkt dazugehörigen Tooltip einblenden */
+    .person-hotspot:hover + .person-cutout + .person-tooltip,
+    .person-hotspot.active + .person-cutout + .person-tooltip {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
     /* Freigestellte Personen-Ebene (gleiche Abmessungen wie Basisbild) */
     .person-cutout {
       position: absolute;
@@ -211,12 +225,6 @@
       cursor: pointer;
     }
 
-    /* Beim Hover: Cutout einblenden (OHNE Vergrössern) */
-    .person-hotspot:hover + .person-cutout {
-      opacity: 1;
-      transform: none;
-    }
-    }
 
     /* Infobox für die gehoverte Person */
     .person-tooltip {
@@ -238,7 +246,8 @@
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
     }
 
-      .person-hotspot:hover + .person-cutout + .person-tooltip {
+      .person-hotspot:hover + .person-cutout + .person-tooltip,
+    .person-hotspot.active + .person-cutout + .person-tooltip {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
@@ -633,7 +642,8 @@
         z-index: 5;
       }
 
-      .person-hotspot:hover + .person-cutout + .person-tooltip {
+      .person-hotspot:hover + .person-cutout + .person-tooltip,
+      .person-hotspot.active + .person-cutout + .person-tooltip {
         opacity: 1;
       }
       
@@ -1463,6 +1473,21 @@
     }
 
     loadConcertsFromICS();
+    
+    // Tap-Unterstützung für iOS Safari (und Touch-Geräte generell)
+    document.querySelectorAll('.person-hotspot').forEach(hotspot => {
+      hotspot.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isActive = hotspot.classList.contains('active');
+        document.querySelectorAll('.person-hotspot.active').forEach(el => el.classList.remove('active'));
+        if (!isActive) hotspot.classList.add('active');
+      });
+    });
+
+    // Beim Tippen neben das Foto Auswahl wieder schliessen
+    document.addEventListener('click', () => {
+      document.querySelectorAll('.person-hotspot.active').forEach(el => el.classList.remove('active'));
+    });
   </script>
 </body>
 </html>
