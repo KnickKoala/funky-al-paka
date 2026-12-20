@@ -1,0 +1,72 @@
+[
+  {
+    "name": "Andrej",
+    "role": "Altsaxophon",
+    "bio": "Kurzer Beschreibungstext zu Andrej.",
+    "image": "Andrej.png",
+    "left": "30%", "top": "46%", "width": "28%", "height": "50%"
+  },
+  {
+    "name": "Nils",
+    "role": "Gesang",
+    "bio": "Kurzer Beschreibungstext zu Nils.",
+    "image": "Nils.png",
+    "left": "52%", "top": "47%", "width": "22%", "height": "49%"
+  },
+  {
+    "name": "Jérôme",
+    "role": "Baritonsaxophon",
+    "bio": "Kurzer Beschreibungstext zu Jérôme.",
+    "image": "Jerome.png",
+    "left": "15%", "top": "35%", "width": "17%", "height": "43%"
+  },
+  {
+    "name": "Valentin",
+    "role": "Saxophon",
+    "bio": "Kurzer Beschreibungstext zu Valentin.",
+    "image": "Valentin.png",
+    "left": "31%", "top": "34%", "width": "14%", "height": "26%"
+  },
+  {
+    "name": "Ishan",
+    "role": "Drums",
+    "bio": "Kurzer Beschreibungstext zu Ishan.",
+    "image": "Ishan.png",
+    "left": "42%", "top": "21%", "width": "15%", "height": "53%"
+  },
+  {
+    "name": "Leandra",
+    "role": "Instrument / Gesang",
+    "bio": "Kurzer Beschreibungstext zu Leandra.",
+    "image": "Leandra.png",
+    "left": "59%", "top": "29%", "width": "15%", "height": "55%"
+  },
+  {
+    "name": "Felix",
+    "role": "Instrument / Gesang",
+    "bio": "Kurzer Beschreibungstext zu Felix.",
+    "image": "Felix.png",
+    "left": "26%", "top": "8%", "width": "12%", "height": "42%"
+  },
+  {
+    "name": "Marc",
+    "role": "Instrument / Gesang",
+    "bio": "Kurzer Beschreibungstext zu Marc.",
+    "image": "Marc.png",
+    "left": "35%", "top": "13%", "width": "9%", "height": "32%"
+  },
+  {
+    "name": "Michel",
+    "role": "Trompete",
+    "bio": "Kurzer Beschreibungstext zu Michel.",
+    "image": "Michel.png",
+    "left": "40%", "top": "15%", "width": "11%", "height": "30%"
+  },
+  {
+    "name": "Christian",
+    "role": "Keytar / Keyboards",
+    "bio": "Kurzer Beschreibungstext zu Christian.",
+    "image": "Christian.png",
+    "left": "54%", "top": "23%", "width": "11%", "height": "30%"
+  }
+]
