@@ -22,7 +22,7 @@
   },
   {
     "name": "Valentin",
-    "role": "Saxophon",
+    "role": "Tenorsaxophon",
     "bio": "Kurzer Beschreibungstext zu Valentin.",
     "image": "Valentin.png",
     "left": "31%", "top": "34%", "width": "14%", "height": "26%"
@@ -36,21 +36,21 @@
   },
   {
     "name": "Leandra",
-    "role": "Instrument / Gesang",
+    "role": "Gesang",
     "bio": "Kurzer Beschreibungstext zu Leandra.",
     "image": "Leandra.png",
     "left": "59%", "top": "29%", "width": "15%", "height": "55%"
   },
   {
     "name": "Felix",
-    "role": "Instrument / Gesang",
+    "role": "Keyboard",
     "bio": "Kurzer Beschreibungstext zu Felix.",
     "image": "Felix.png",
     "left": "26%", "top": "8%", "width": "12%", "height": "42%"
   },
   {
     "name": "Marc",
-    "role": "Instrument / Gesang",
+    "role": "Posaune",
     "bio": "Kurzer Beschreibungstext zu Marc.",
     "image": "Marc.png",
     "left": "35%", "top": "13%", "width": "9%", "height": "32%"
@@ -64,7 +64,7 @@
   },
   {
     "name": "Christian",
-    "role": "Keytar / Keyboards",
+    "role": "Keytar / Bass",
     "bio": "Kurzer Beschreibungstext zu Christian.",
     "image": "Christian.png",
     "left": "54%", "top": "23%", "width": "11%", "height": "30%"
