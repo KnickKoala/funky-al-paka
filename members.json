@@ -2,7 +2,7 @@
   {
     "name": "Andrej",
     "role": "Altsaxophon",
-    "bio": "Kurzer Beschreibungstext zu Andrej.",
+    "bio": "Snowboard + Tiefschnee = 💜 <br> Ich besitze 5 Billigsonnenbrillen <br> Ich bin immer zuspät mit dem Velo",
     "image": "Andrej.png",
     "left": "30%", "top": "46%", "width": "28%", "height": "50%"
   },
@@ -16,7 +16,7 @@
   {
     "name": "Jérôme",
     "role": "Baritonsaxophon",
-    "bio": "Kurzer Beschreibungstext zu Jérôme.",
+    "bio": "Oft tanze ich mehr, als ich spiele <br> Ich kann gut schlecht reimen <br> Ich konnte einmal >50 Nachkommastellen von Pi",
     "image": "Jerome.png",
     "left": "15%", "top": "35%", "width": "17%", "height": "43%"
   },
@@ -30,7 +30,7 @@
   {
     "name": "Ishan",
     "role": "Drums",
-    "bio": "Kurzer Beschreibungstext zu Ishan.",
+    "bio": "Mein Körper bewegt sichg automatisch, wenn Musik läuft <br> Ich kann so halb jonglieren <br> Matcha ist wie Bier, man kommt erst mit der Zeit auf cen Geschmack!",
     "image": "Ishan.png",
     "left": "42%", "top": "21%", "width": "15%", "height": "53%"
   },
