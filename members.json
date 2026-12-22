@@ -1,69 +1,69 @@
 [
   {
-    "name": "Andrej",
+    "name": "andrej",
     "role": "Altsaxophon",
     "bio": "Snowboard + Tiefschnee = 💜 <br> Ich besitze 5 Billigsonnenbrillen <br> Ich bin immer zuspät mit dem Velo",
     "image": "Andrej.png",
     "left": "30%", "top": "46%", "width": "28%", "height": "50%"
   },
   {
-    "name": "Nils",
+    "name": "nils",
     "role": "Gesang",
     "bio": "Kurzer Beschreibungstext zu Nils.",
     "image": "Nils.png",
     "left": "52%", "top": "47%", "width": "22%", "height": "49%"
   },
   {
-    "name": "Jérôme",
+    "name": "jérôme",
     "role": "Baritonsaxophon",
     "bio": "Oft tanze ich mehr, als ich spiele <br> Ich kann gut schlecht reimen <br> Ich konnte einmal >50 Nachkommastellen von Pi",
     "image": "Jerome.png",
     "left": "15%", "top": "35%", "width": "17%", "height": "43%"
   },
   {
-    "name": "Valentin",
+    "name": "valentin",
     "role": "Tenorsaxophon",
     "bio": "Kurzer Beschreibungstext zu Valentin.",
     "image": "Valentin.png",
     "left": "31%", "top": "34%", "width": "14%", "height": "26%"
   },
   {
-    "name": "Ishan",
+    "name": "ishan",
     "role": "Drums",
     "bio": "Mein Körper bewegt sichg automatisch, wenn Musik läuft <br> Ich kann so halb jonglieren <br> Matcha ist wie Bier, man kommt erst mit der Zeit auf cen Geschmack!",
     "image": "Ishan.png",
     "left": "42%", "top": "21%", "width": "15%", "height": "53%"
   },
   {
-    "name": "Leandra",
+    "name": "leandra",
     "role": "Gesang",
     "bio": "Kurzer Beschreibungstext zu Leandra.",
     "image": "Leandra.png",
     "left": "59%", "top": "29%", "width": "15%", "height": "55%"
   },
   {
-    "name": "Felix",
+    "name": "felix",
     "role": "Keyboard",
     "bio": "Kurzer Beschreibungstext zu Felix.",
     "image": "Felix.png",
     "left": "26%", "top": "8%", "width": "12%", "height": "42%"
   },
   {
-    "name": "Marc",
+    "name": "marc",
     "role": "Posaune",
     "bio": "Kurzer Beschreibungstext zu Marc.",
     "image": "Marc.png",
     "left": "35%", "top": "13%", "width": "9%", "height": "32%"
   },
   {
-    "name": "Michel",
+    "name": "michel",
     "role": "Trompete",
     "bio": "Kurzer Beschreibungstext zu Michel.",
     "image": "Michel.png",
     "left": "40%", "top": "15%", "width": "11%", "height": "30%"
   },
   {
-    "name": "Christian",
+    "name": "christian",
     "role": "Keytar / Bass",
     "bio": "Kurzer Beschreibungstext zu Christian.",
     "image": "Christian.png",
