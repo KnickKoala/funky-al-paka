@@ -199,10 +199,19 @@
     }
 
     /* Nur den direkt dazugehörigen Tooltip einblenden */
-    .person-hotspot:hover + .person-cutout + .person-tooltip,
-    .person-hotspot.active + .person-cutout + .person-tooltip {
+    /* Hover gewinnt auf dem Desktop immer */
+    .person-hotspot:hover + .person-cutout + .person-tooltip {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
+      z-index: 10;
+    }
+
+    /* .active nur anzeigen, solange man nicht gerade über jemand anderen hovert */
+    .interactive-band-wrapper:not(:has(.person-hotspot:hover)) .person-hotspot.active + .person-cutout + .person-tooltip {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      z-index: 6;
+    }
     }
     /* Freigestellte Personen-Ebene (gleiche Abmessungen wie Basisbild) */
     .person-cutout {
