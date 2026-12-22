@@ -637,14 +637,17 @@
         transform: none !important;
         width: 100%;
         opacity: 0;
+        visibility: hidden;
         box-shadow: none;
         padding: 12px 16px;
         z-index: 5;
       }
 
-      .person-hotspot:hover + .person-cutout + .person-tooltip,
+      /* Auf dem Handy nur .active anzeigen (verhindert Überlappen durch :hover) */
       .person-hotspot.active + .person-cutout + .person-tooltip {
         opacity: 1;
+        visibility: visible;
+        z-index: 10;
       }
       
       /* Konzerte sauber untereinander */
@@ -711,6 +714,279 @@
 
     footer a:hover {
       color: var(--cream);
+    }
+    /* ===== EASTER EGG: FUNK'S GROOVE GAME ===== */
+    .groove-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 6, 16, 0.92);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 16px;
+    }
+
+    .groove-modal.open {
+      display: flex;
+    }
+
+    .groove-box {
+      width: min(100%, 480px);
+      background: #17121e;
+      border: 2px solid var(--purple-main);
+      border-radius: 18px;
+      padding: 20px;
+      text-align: center;
+      color: var(--text-white);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+      position: relative;
+    }
+
+    .groove-close {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .groove-close:hover { color: var(--cream); }
+
+    .groove-title {
+      color: var(--cream);
+      font-size: 1.35rem;
+      margin-bottom: 4px;
+    }
+
+    .groove-subtitle {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+    }
+
+    .groove-meter-wrap {
+      background: #2b2238;
+      border-radius: 999px;
+      height: 14px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      border: 1px solid #3f3154;
+    }
+
+    .groove-meter-bar {
+      height: 100%;
+      width: 60%;
+      background: linear-gradient(90deg, #e04f5f, #f5c542, #4cd964);
+      transition: width 0.2s ease;
+    }
+
+    .groove-stats {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+      color: var(--cream);
+      font-weight: 700;
+    }
+
+    .funk-stage {
+      height: 120px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      position: relative;
+      background: radial-gradient(circle, rgba(155, 89, 182, 0.25), transparent 70%);
+      border-radius: 12px;
+    }
+
+    .funk-alpaka {
+      font-size: 4rem;
+      line-height: 1;
+      transition: transform 0.15s ease;
+      user-select: none;
+    }
+
+    .funk-alpaka.dance-left { transform: translateX(-18px) rotate(-14deg) scale(1.08); }
+    .funk-alpaka.dance-right { transform: translateX(18px) rotate(14deg) scale(1.08); }
+    .funk-alpaka.dance-up { transform: translateY(-20px) scale(1.15); }
+    .funk-alpaka.dance-down { transform: translateY(10px) scale(0.92); }
+    .funk-alpaka.sad { filter: grayscale(80%); transform: rotate(-6deg) scale(0.9); }
+
+    .groove-feedback {
+      position: absolute;
+      bottom: 6px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--cream);
+      min-height: 1.2em;
+    }
+
+    .dance-track {
+      position: relative;
+      height: 68px;
+      background: #100c16;
+      border: 1px solid #3f3154;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .target-zone {
+      position: absolute;
+      left: 36px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 48px;
+      border: 2px dashed var(--cream);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .note-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--purple-main);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      font-weight: 900;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .dance-controls {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .dance-btn {
+      background: #2b2238;
+      border: 1px solid var(--purple-main);
+      color: #fff;
+      border-radius: 10px;
+      padding: 12px 0;
+      font-size: 1.3rem;
+      font-weight: 900;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .dance-btn:active {
+      background: var(--purple-main);
+      transform: scale(0.95);
+    }
+    /* ===== EASTER EGG: ANDREJ'S POWDER RUN ===== */
+    .snow-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 12, 24, 0.92);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 16px;
+    }
+
+    .snow-modal.open {
+      display: flex;
+    }
+
+    .snow-box {
+      width: min(100%, 480px);
+      background: #141926;
+      border: 2px solid var(--purple-main);
+      border-radius: 18px;
+      padding: 18px;
+      text-align: center;
+      color: var(--text-white);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+      position: relative;
+    }
+
+    .snow-close {
+      position: absolute;
+      top: 10px;
+      right: 14px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .snow-close:hover { color: var(--cream); }
+
+    .snow-title {
+      color: var(--cream);
+      font-size: 1.3rem;
+      margin-bottom: 2px;
+    }
+
+    .snow-subtitle {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+    }
+
+    .snow-stats {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 8px;
+    }
+
+    #snow-canvas {
+      width: 100%;
+      height: 360px;
+      display: block;
+      border-radius: 12px;
+      border: 1px solid #35415e;
+      background: linear-gradient(180deg, #e8f1fb 0%, #f7fbff 100%);
+      margin-bottom: 10px;
+      touch-action: none;
+    }
+
+    .snow-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .snow-btn {
+      background: #232c42;
+      border: 1px solid var(--purple-main);
+      color: #fff;
+      border-radius: 10px;
+      padding: 12px 0;
+      font-size: 1.2rem;
+      font-weight: 900;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .snow-btn:active {
+      background: var(--purple-main);
+      transform: scale(0.96);
     }
   </style>
 </head>
@@ -1183,8 +1459,8 @@
         if (!gameOver) {
           frameCounter++;
           score += 0.15;
-          speed = 5.5 + Math.floor(score / 100) * 0.6;
-
+          speed = Math.min(14, 5.5 + frameCounter * 0.0025);
+          
           // Sprung-Physik
           player.vy += player.gravity;
           player.y += player.vy;
@@ -1194,9 +1470,9 @@
             player.grounded = true;
           }
 
-          // Hindernisse spawnen
-          const minGap = Math.max(55, 95 - Math.floor(score / 80) * 4);
-          if (frameCounter % minGap === 0 && Math.random() > 0.25) {
+          // Hindernisse spawnen (Abstand schrumpft flüssig mit steigendem Speed)
+          const minGap = Math.max(42, Math.floor(95 - (speed - 5.5) * 6));
+          if (frameCounter % minGap === 0 && Math.random() > 0.2) {
             spawnObstacle();
           }
 
@@ -1432,12 +1708,40 @@
             <p>${m.bio}</p>
           `;
 
-          // Tap-Unterstützung für iOS Safari & Touch-Geräte
+          // Tap-Unterstützung für iOS Safari & Android + Easter-Egg-Trigger
           hotspot.addEventListener('click', (e) => {
             e.stopPropagation();
+
+            // Alle anderen zuerst schliessen (verhindert Überlappen)
             const isActive = hotspot.classList.contains('active');
             document.querySelectorAll('.person-hotspot.active').forEach(el => el.classList.remove('active'));
             if (!isActive) hotspot.classList.add('active');
+
+            const name = (m.name || '').toLowerCase();
+
+            // Easter Egg 1: 4× auf Ishan -> Funk's Groove Game
+            if (name === 'ishan') {
+              window.ishanTapCount = (window.ishanTapCount || 0) + 1;
+              clearTimeout(window.ishanTapTimer);
+              if (window.ishanTapCount >= 4) {
+                window.ishanTapCount = 0;
+                if (typeof openGrooveGame === 'function') openGrooveGame();
+              } else {
+                window.ishanTapTimer = setTimeout(() => { window.ishanTapCount = 0; }, 2000);
+              }
+            }
+
+            // Easter Egg 2: 4× auf Andrej -> Snowboard-Game
+            if (name === 'andrej') {
+              window.andrejTapCount = (window.andrejTapCount || 0) + 1;
+              clearTimeout(window.andrejTapTimer);
+              if (window.andrejTapCount >= 4) {
+                window.andrejTapCount = 0;
+                if (typeof openSnowGame === 'function') openSnowGame();
+              } else {
+                window.andrejTapTimer = setTimeout(() => { window.andrejTapCount = 0; }, 2000);
+              }
+            }
           });
 
           wrapper.appendChild(hotspot);
@@ -1455,6 +1759,538 @@
     }
 
     loadBandMembers();
+    // ===== FUNK'S GROOVE GAME (MIT STEIGENDER SCHWIERIGKEIT) =====
+    (() => {
+      const modal = document.getElementById('groove-modal');
+      const closeBtn = document.getElementById('groove-close');
+      const startBtn = document.getElementById('groove-start-btn');
+      const track = document.getElementById('dance-track');
+      const meterBar = document.getElementById('groove-meter-bar');
+      const scoreEl = document.getElementById('groove-score');
+      const comboEl = document.getElementById('groove-combo');
+      const feedbackEl = document.getElementById('groove-feedback');
+      const alpakaEl = document.getElementById('funk-alpaka');
+
+      const DIRS = [
+        { key: 'left', arrow: '←', cls: 'dance-left' },
+        { key: 'up', arrow: '↑', cls: 'dance-up' },
+        { key: 'down', arrow: '↓', cls: 'dance-down' },
+        { key: 'right', arrow: '→', cls: 'dance-right' }
+      ];
+
+      let running = false;
+      let notes = [];
+      let score = 0;
+      let combo = 0;
+      let groove = 60;
+      let spawnTimer = null;
+      let rafId = null;
+      let lastTime = 0;
+      let gameTime = 0;
+
+      function getDifficulty() {
+        return Math.min(1 + gameTime / 15 + score / 150, 4);
+      }
+
+      function updateUI() {
+        scoreEl.textContent = `Score: ${score}`;
+        comboEl.textContent = `Combo: ${combo}×`;
+        meterBar.style.width = `${Math.max(0, Math.min(100, groove))}%`;
+      }
+
+      function clearNotes() {
+        notes.forEach(n => n.el.remove());
+        notes = [];
+      }
+
+      function dance(dirObj) {
+        alpakaEl.className = 'funk-alpaka ' + dirObj.cls;
+        setTimeout(() => {
+          if (running) alpakaEl.className = 'funk-alpaka';
+        }, 180);
+      }
+
+      function spawnNote() {
+        if (!running) return;
+        const dir = DIRS[Math.floor(Math.random() * DIRS.length)];
+        const el = document.createElement('div');
+        el.className = 'note-arrow';
+        el.textContent = dir.arrow;
+        const startX = track.clientWidth + 10;
+        el.style.left = startX + 'px';
+        track.appendChild(el);
+        notes.push({ dir, x: startX, el });
+      }
+
+      function scheduleNextNote() {
+        if (!running) return;
+        const diff = getDifficulty();
+        const delay = Math.max(320, 950 / diff + (Math.random() * 140 - 70));
+        spawnTimer = setTimeout(() => {
+          spawnNote();
+          scheduleNextNote();
+        }, delay);
+      }
+
+      function gameOver() {
+        running = false;
+        clearTimeout(spawnTimer);
+        cancelAnimationFrame(rafId);
+        alpakaEl.className = 'funk-alpaka sad';
+        feedbackEl.textContent = `Groove verloren! Final Score: ${score}`;
+        startBtn.textContent = 'Nochmal tanzen';
+      }
+
+      function loop(now) {
+        if (!running) return;
+        const dt = (now - lastTime) / 1000;
+        lastTime = now;
+        gameTime += dt;
+
+        const diff = getDifficulty();
+        const speed = 150 + (diff - 1) * 90;
+
+        for (let i = notes.length - 1; i >= 0; i--) {
+          const n = notes[i];
+          n.x -= speed * dt;
+          n.el.style.left = n.x + 'px';
+
+          if (n.x < 4) {
+            n.el.remove();
+            notes.splice(i, 1);
+            combo = 0;
+            groove -= Math.min(24, 14 + diff * 2.5);
+            feedbackEl.textContent = 'Verpasst!';
+            updateUI();
+            if (groove <= 0) return gameOver();
+          }
+        }
+
+        rafId = requestAnimationFrame(loop);
+      }
+
+      function handleInput(dirKey) {
+        if (!running) return;
+        const targetX = 38;
+        const idx = notes.findIndex(n => Math.abs(n.x - targetX) < 38);
+
+        if (idx === -1) {
+          combo = 0;
+          groove -= 6;
+          feedbackEl.textContent = 'Zu früh!';
+          updateUI();
+          if (groove <= 0) gameOver();
+          return;
+        }
+
+        const note = notes[idx];
+        note.el.remove();
+        notes.splice(idx, 1);
+
+        if (note.dir.key === dirKey) {
+          combo++;
+          const diff = Math.abs(note.x - targetX);
+          score += diff < 16 ? 15 : 10;
+          groove = Math.min(100, groove + 8);
+          feedbackEl.textContent = diff < 16 ? 'PERFUKT! 🔥' : 'NICE! 🎶';
+          dance(note.dir);
+        } else {
+          combo = 0;
+          groove -= 14;
+          feedbackEl.textContent = 'Falsche Taste!';
+        }
+
+        updateUI();
+        if (groove <= 0) gameOver();
+      }
+
+      function startGame() {
+        clearNotes();
+        clearTimeout(spawnTimer);
+        cancelAnimationFrame(rafId);
+
+        score = 0;
+        combo = 0;
+        groove = 60;
+        gameTime = 0;
+        running = true;
+        alpakaEl.className = 'funk-alpaka';
+        feedbackEl.textContent = 'Keep the Groove!';
+        startBtn.textContent = 'Neu starten';
+        updateUI();
+
+        lastTime = performance.now();
+        spawnNote();
+        scheduleNextNote();
+        rafId = requestAnimationFrame(loop);
+      }
+
+      window.openGrooveGame = () => {
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        alpakaEl.className = 'funk-alpaka';
+        feedbackEl.textContent = 'Bereit für Funk?';
+      };
+
+      function closeGame() {
+        running = false;
+        clearTimeout(spawnTimer);
+        cancelAnimationFrame(rafId);
+        clearNotes();
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+      }
+
+      closeBtn.addEventListener('click', closeGame);
+      startBtn.addEventListener('click', startGame);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeGame(); });
+
+      document.querySelectorAll('.dance-btn').forEach(btn => {
+        btn.addEventListener('click', () => handleInput(btn.dataset.dir));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (!modal.classList.contains('open')) return;
+        const map = { ArrowLeft: 'left', ArrowUp: 'up', ArrowDown: 'down', ArrowRight: 'right' };
+        if (map[e.key]) {
+          e.preventDefault();
+          handleInput(map[e.key]);
+        }
+      });
+    })();
+    // ===== ANDREJ'S POWDER RUN (SNOWBOARD GAME) =====
+    (() => {
+      const modal = document.getElementById('snow-modal');
+      const closeBtn = document.getElementById('snow-close');
+      const startBtn = document.getElementById('snow-start-btn');
+      const canvas = document.getElementById('snow-canvas');
+      const ctx = canvas.getContext('2d');
+      const scoreEl = document.getElementById('snow-score');
+      const highEl = document.getElementById('snow-high');
+      const leftBtn = document.getElementById('snow-left');
+      const rightBtn = document.getElementById('snow-right');
+
+      let running = false;
+      let gameOver = false;
+      let rafId = null;
+      let lastTime = 0;
+      let distance = 0;
+      let highScore = Number(localStorage.getItem('andrejPowderHigh') || 0);
+      let speed = 180;
+      let spawnTimer = 0;
+      let flakeTimer = 0;
+
+      const player = { x: 220, y: 84, vx: 0, dir: 0 };
+      let obstacles = [];
+      let trail = [];
+      let snowflakes = [];
+      let keys = { left: false, right: false };
+
+      highEl.textContent = `Best: ${highScore} m`;
+
+      function resetState() {
+        player.x = canvas.width / 2;
+        player.y = 84;
+        player.vx = 0;
+        obstacles = [];
+        trail = [];
+        snowflakes = Array.from({ length: 28 }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: 1.5 + Math.random() * 2.5,
+          s: 0.4 + Math.random() * 0.8
+        }));
+        distance = 0;
+        speed = 180;
+        spawnTimer = 0.6;
+        gameOver = false;
+        scoreEl.textContent = 'Meter: 0 m';
+      }
+
+      function spawnObstacle() {
+        const typeRand = Math.random();
+        let type = 'tree';
+        if (typeRand > 0.72) type = 'rock';
+        if (typeRand > 0.86) type = 'star'; // Bonus-Funk-Punkt
+
+        obstacles.push({
+          x: 24 + Math.random() * (canvas.width - 48),
+          y: canvas.height + 30,
+          type,
+          size: type === 'tree' ? 22 : type === 'rock' ? 16 : 14
+        });
+      }
+
+      function drawScene() {
+        // Tiefschnee-Hintergrund
+        const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+        grad.addColorStop(0, '#dde9f8');
+        grad.addColorStop(1, '#ffffff');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Board-Spur im Tiefschnee
+        if (trail.length > 1) {
+          ctx.strokeStyle = 'rgba(148, 107, 255, 0.35)';
+          ctx.lineWidth = 8;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          trail.forEach((p, idx) => {
+            if (idx === 0) ctx.moveTo(p.x, p.y);
+            else ctx.lineTo(p.x, p.y);
+          });
+          ctx.stroke();
+        }
+
+        // Hindernisse & Sterne
+        obstacles.forEach(o => {
+          if (o.type === 'tree') {
+            ctx.fillStyle = '#4e342e';
+            ctx.fillRect(o.x - 4, o.y - 2, 8, 12);
+            ctx.fillStyle = '#1b5e20';
+            ctx.beginPath();
+            ctx.moveTo(o.x, o.y - 34);
+            ctx.lineTo(o.x - 20, o.y);
+            ctx.lineTo(o.x + 20, o.y);
+            ctx.closePath();
+            ctx.fill();
+            // Schneehaube
+            ctx.fillStyle = '#f4f9ff';
+            ctx.beginPath();
+            ctx.moveTo(o.x, o.y - 34);
+            ctx.lineTo(o.x - 9, o.y - 18);
+            ctx.lineTo(o.x + 9, o.y - 18);
+            ctx.closePath();
+            ctx.fill();
+          } else if (o.type === 'rock') {
+            ctx.fillStyle = '#607d8b';
+            ctx.beginPath();
+            ctx.ellipse(o.x, o.y, 18, 12, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#eef5ff';
+            ctx.beginPath();
+            ctx.ellipse(o.x - 3, o.y - 5, 11, 5, -0.2, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.font = '22px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('💜', o.x, o.y + 8);
+          }
+        });
+
+        // Snowboarder (Andrej)
+        ctx.save();
+        ctx.translate(player.x, player.y);
+        ctx.rotate(player.vx * 0.0012);
+        // Snowboard
+        ctx.fillStyle = '#946bff';
+        ctx.beginPath();
+        ctx.roundRect(-8, -18, 16, 42, 8);
+        ctx.fill();
+        // Fahrer
+        ctx.font = '24px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('🏂', 0, 6);
+        ctx.restore();
+
+        // Schneeflocken
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+        snowflakes.forEach(f => {
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        if (gameOver) {
+          ctx.fillStyle = 'rgba(15, 20, 35, 0.72)';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.fillStyle = '#fff';
+          ctx.font = 'bold 26px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('Ab in den Tiefschnee! ❄️', canvas.width / 2, canvas.height / 2 - 14);
+          ctx.font = '18px sans-serif';
+          ctx.fillText(`Geschafft: ${Math.floor(distance)} m`, canvas.width / 2, canvas.height / 2 + 18);
+        }
+      }
+
+      function loop(now) {
+        if (!running) return;
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+
+        if (!gameOver) {
+          // Geschwindigkeit steigt kontinuierlich von 180 bis max 460 px/s
+          speed = Math.min(460, 180 + distance * 0.35);
+          distance += speed * dt * 0.08;
+          scoreEl.textContent = `Meter: ${Math.floor(distance)} m`;
+
+          // Steuerung
+          const moveAccel = 260;
+          if (keys.left) player.vx = -moveAccel;
+          else if (keys.right) player.vx = moveAccel;
+          else player.vx *= 0.84;
+
+          player.x = Math.max(20, Math.min(canvas.width - 20, player.x + player.vx * dt));
+
+          // Spur aktualisieren
+          trail.push({ x: player.x, y: player.y + 12 });
+          trail.forEach(p => p.y -= speed * dt);
+          trail = trail.filter(p => p.y > -20);
+
+          // Schneeflocken
+          snowflakes.forEach(f => {
+            f.y -= speed * dt * f.s * 0.5;
+            if (f.y < -10) {
+              f.y = canvas.height + 10;
+              f.x = Math.random() * canvas.width;
+            }
+          });
+
+          // Hindernisse spawnen (wird mit steigendem Speed dichter)
+          spawnTimer -= dt;
+          if (spawnTimer <= 0) {
+            spawnObstacle();
+            spawnTimer = Math.max(0.28, 0.9 - (speed - 180) * 0.002);
+          }
+
+          // Bewegung & Kollision
+          for (let i = obstacles.length - 1; i >= 0; i--) {
+            const o = obstacles[i];
+            o.y -= speed * dt;
+
+            const dx = Math.abs(player.x - o.x);
+            const dy = Math.abs(player.y - o.y);
+
+            if (o.type === 'star' && dx < 24 && dy < 24) {
+              distance += 25;
+              obstacles.splice(i, 1);
+              continue;
+            } else if (o.type !== 'star' && dx < o.size && dy < 16) {
+              gameOver = true;
+              const finalDist = Math.floor(distance);
+              if (finalDist > highScore) {
+                highScore = finalDist;
+                localStorage.setItem('andrejPowderHigh', highScore);
+                highEl.textContent = `Best: ${highScore} m`;
+              }
+              startBtn.textContent = 'Nochmal runter!';
+            }
+
+            if (o.y < -40) obstacles.splice(i, 1);
+          }
+        }
+
+        drawScene();
+        rafId = requestAnimationFrame(loop);
+      }
+
+      function startGame() {
+        resetState();
+        running = true;
+        startBtn.textContent = 'Neu starten';
+        lastTime = performance.now();
+        cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(loop);
+      }
+
+      window.openSnowGame = () => {
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        resetState();
+        drawScene();
+      };
+
+      function closeGame() {
+        running = false;
+        cancelAnimationFrame(rafId);
+        keys.left = false;
+        keys.right = false;
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+      }
+
+      closeBtn.addEventListener('click', closeGame);
+      startBtn.addEventListener('click', startGame);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeGame(); });
+
+      // Tastatur
+      document.addEventListener('keydown', (e) => {
+        if (!modal.classList.contains('open')) return;
+        if (e.key === 'ArrowLeft') { e.preventDefault(); keys.left = true; }
+        if (e.key === 'ArrowRight') { e.preventDefault(); keys.right = true; }
+      });
+      document.addEventListener('keyup', (e) => {
+        if (e.key === 'ArrowLeft') keys.left = false;
+        if (e.key === 'ArrowRight') keys.right = false;
+      });
+
+      // Touch-Buttons für Smartphone
+      const bindHold = (btn, dir) => {
+        btn.addEventListener('pointerdown', (e) => { e.preventDefault(); keys[dir] = true; });
+        btn.addEventListener('pointerup', () => { keys[dir] = false; });
+        btn.addEventListener('pointerleave', () => { keys[dir] = false; });
+        btn.addEventListener('pointercancel', () => { keys[dir] = false; });
+      };
+      bindHold(leftBtn, 'left');
+      bindHold(rightBtn, 'right');
+    })();
   </script>
+  <!-- Easter Egg: Funk's Groove Game -->
+  <div class="groove-modal" id="groove-modal" aria-hidden="true">
+    <div class="groove-box">
+      <button class="groove-close" id="groove-close" title="Schliessen">×</button>
+      <div class="groove-title">🎵 Funk's Groove!</div>
+      <div class="groove-subtitle">Drücke die Pfeiltasten (oder tippe unten), wenn der Pfeil im Feld ist!</div>
+
+      <div class="groove-stats">
+        <span id="groove-score">Score: 0</span>
+        <span id="groove-combo">Combo: 0×</span>
+      </div>
+
+      <div class="groove-meter-wrap">
+        <div class="groove-meter-bar" id="groove-meter-bar"></div>
+      </div>
+
+      <div class="funk-stage">
+        <div class="funk-alpaka" id="funk-alpaka">🦙</div>
+        <div class="groove-feedback" id="groove-feedback">Bereit?</div>
+      </div>
+
+      <div class="dance-track" id="dance-track">
+        <div class="target-zone"></div>
+      </div>
+
+      <div class="dance-controls">
+        <button class="dance-btn" data-dir="left">←</button>
+        <button class="dance-btn" data-dir="up">↑</button>
+        <button class="dance-btn" data-dir="down">↓</button>
+        <button class="dance-btn" data-dir="right">→</button>
+      </div>
+
+      <button class="btn-cream" id="groove-start-btn" style="width: 100%;">Starten</button>
+    </div>
+  </div>
+  <!-- Easter Egg: Andrej's Powder Run -->
+  <div class="snow-modal" id="snow-modal" aria-hidden="true">
+    <div class="snow-box">
+      <button class="snow-close" id="snow-close" title="Schliessen">×</button>
+      <div class="snow-title">🏂 Andrej's Powder Run</div>
+      <div class="snow-subtitle">Carve durch den Tiefschnee! Pfeiltasten ← / → oder tippen.</div>
+
+      <div class="snow-stats">
+        <span id="snow-score">Meter: 0 m</span>
+        <span id="snow-high">Best: 0 m</span>
+      </div>
+
+      <canvas id="snow-canvas" width="440" height="360"></canvas>
+
+      <div class="snow-controls">
+        <button class="snow-btn" id="snow-left">← Links</button>
+        <button class="snow-btn" id="snow-right">Rechts →</button>
+      </div>
+
+      <button class="btn-cream" id="snow-start-btn" style="width: 100%;">Loscarven</button>
+    </div>
+  </div>
 </body>
 </html>
