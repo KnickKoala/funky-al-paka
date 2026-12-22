@@ -1251,7 +1251,63 @@
     <a onclick="showPage('impressum')">Impressum</a>
     <span>© 2026 Funky al Paka</span>
   </footer>
+  <!-- Easter Egg: Funk's Groove Game -->
+  <div class="groove-modal" id="groove-modal" aria-hidden="true">
+    <div class="groove-box">
+      <button class="groove-close" id="groove-close" title="Schliessen">×</button>
+      <div class="groove-title">🎵 Funk's Groove!</div>
+      <div class="groove-subtitle">Drücke die Pfeiltasten (oder tippe unten), wenn der Pfeil im Feld ist!</div>
 
+      <div class="groove-stats">
+        <span id="groove-score">Score: 0</span>
+        <span id="groove-combo">Combo: 0×</span>
+      </div>
+
+      <div class="groove-meter-wrap">
+        <div class="groove-meter-bar" id="groove-meter-bar"></div>
+      </div>
+
+      <div class="funk-stage">
+        <div class="funk-alpaka" id="funk-alpaka">🦙</div>
+        <div class="groove-feedback" id="groove-feedback">Bereit?</div>
+      </div>
+
+      <div class="dance-track" id="dance-track">
+        <div class="target-zone"></div>
+      </div>
+
+      <div class="dance-controls">
+        <button class="dance-btn" data-dir="left">←</button>
+        <button class="dance-btn" data-dir="up">↑</button>
+        <button class="dance-btn" data-dir="down">↓</button>
+        <button class="dance-btn" data-dir="right">→</button>
+      </div>
+
+      <button class="btn-cream" id="groove-start-btn" style="width: 100%;">Starten</button>
+    </div>
+  </div>
+  <!-- Easter Egg: Andrej's Powder Run -->
+  <div class="snow-modal" id="snow-modal" aria-hidden="true">
+    <div class="snow-box">
+      <button class="snow-close" id="snow-close" title="Schliessen">×</button>
+      <div class="snow-title">🏂 Andrej's Powder Run</div>
+      <div class="snow-subtitle">Carve durch den Tiefschnee! Pfeiltasten ← / → oder tippen.</div>
+
+      <div class="snow-stats">
+        <span id="snow-score">Meter: 0 m</span>
+        <span id="snow-high">Best: 0 m</span>
+      </div>
+
+      <canvas id="snow-canvas" width="440" height="360"></canvas>
+
+      <div class="snow-controls">
+        <button class="snow-btn" id="snow-left">← Links</button>
+        <button class="snow-btn" id="snow-right">Rechts →</button>
+      </div>
+
+      <button class="btn-cream" id="snow-start-btn" style="width: 100%;">Loscarven</button>
+    </div>
+  </div>
   <script>
     const pageTitles = {
       'home': 'Funky al Paka',
@@ -2243,62 +2299,6 @@
       bindHold(rightBtn, 'right');
     })();
   </script>
-  <!-- Easter Egg: Funk's Groove Game -->
-  <div class="groove-modal" id="groove-modal" aria-hidden="true">
-    <div class="groove-box">
-      <button class="groove-close" id="groove-close" title="Schliessen">×</button>
-      <div class="groove-title">🎵 Funk's Groove!</div>
-      <div class="groove-subtitle">Drücke die Pfeiltasten (oder tippe unten), wenn der Pfeil im Feld ist!</div>
 
-      <div class="groove-stats">
-        <span id="groove-score">Score: 0</span>
-        <span id="groove-combo">Combo: 0×</span>
-      </div>
-
-      <div class="groove-meter-wrap">
-        <div class="groove-meter-bar" id="groove-meter-bar"></div>
-      </div>
-
-      <div class="funk-stage">
-        <div class="funk-alpaka" id="funk-alpaka">🦙</div>
-        <div class="groove-feedback" id="groove-feedback">Bereit?</div>
-      </div>
-
-      <div class="dance-track" id="dance-track">
-        <div class="target-zone"></div>
-      </div>
-
-      <div class="dance-controls">
-        <button class="dance-btn" data-dir="left">←</button>
-        <button class="dance-btn" data-dir="up">↑</button>
-        <button class="dance-btn" data-dir="down">↓</button>
-        <button class="dance-btn" data-dir="right">→</button>
-      </div>
-
-      <button class="btn-cream" id="groove-start-btn" style="width: 100%;">Starten</button>
-    </div>
-  </div>
-  <!-- Easter Egg: Andrej's Powder Run -->
-  <div class="snow-modal" id="snow-modal" aria-hidden="true">
-    <div class="snow-box">
-      <button class="snow-close" id="snow-close" title="Schliessen">×</button>
-      <div class="snow-title">🏂 Andrej's Powder Run</div>
-      <div class="snow-subtitle">Carve durch den Tiefschnee! Pfeiltasten ← / → oder tippen.</div>
-
-      <div class="snow-stats">
-        <span id="snow-score">Meter: 0 m</span>
-        <span id="snow-high">Best: 0 m</span>
-      </div>
-
-      <canvas id="snow-canvas" width="440" height="360"></canvas>
-
-      <div class="snow-controls">
-        <button class="snow-btn" id="snow-left">← Links</button>
-        <button class="snow-btn" id="snow-right">Rechts →</button>
-      </div>
-
-      <button class="btn-cream" id="snow-start-btn" style="width: 100%;">Loscarven</button>
-    </div>
-  </div>
 </body>
 </html>
