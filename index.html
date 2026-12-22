@@ -1117,6 +1117,139 @@
     .pi-key.zero {
       grid-column: span 3;
     }
+    /* ===== EASTER EGG: FELIX' TEXAS BBQ ===== */
+    .bbq-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 10, 6, 0.92);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 16px;
+    }
+
+    .bbq-modal.open {
+      display: flex;
+    }
+
+    .bbq-box {
+      width: min(100%, 460px);
+      background: #1b120e;
+      border: 2px solid #ff6d00;
+      border-radius: 18px;
+      padding: 20px;
+      text-align: center;
+      color: var(--text-white);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+      position: relative;
+    }
+
+    .bbq-close {
+      position: absolute;
+      top: 10px;
+      right: 14px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .bbq-close:hover { color: var(--cream); }
+
+    .bbq-title {
+      color: #ffb74d;
+      font-size: 1.35rem;
+      margin-bottom: 4px;
+    }
+
+    .bbq-subtitle {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+    }
+
+    .bbq-stats {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 12px;
+    }
+
+    .bbq-grill {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      background: repeating-linear-gradient(
+        0deg,
+        #1a1a1a,
+        #1a1a1a 10px,
+        #2b2b2b 10px,
+        #2b2b2b 13px
+      );
+      border: 3px solid #4e342e;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .bbq-slot {
+      background: rgba(0, 0, 0, 0.55);
+      border: 2px solid #5d4037;
+      border-radius: 12px;
+      padding: 10px 8px;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .bbq-slot:active { transform: scale(0.95); }
+    .bbq-slot.ready { border-color: #4cd964; box-shadow: 0 0 12px rgba(76, 217, 100, 0.45); }
+    .bbq-slot.burnt { border-color: #ff3b30; }
+
+    .bbq-emoji {
+      font-size: 2rem;
+      min-height: 2.3rem;
+      line-height: 2.3rem;
+    }
+
+    .bbq-bar-wrap {
+      height: 10px;
+      background: #2e201b;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+      position: relative;
+    }
+
+    .bbq-bar-zone {
+      position: absolute;
+      left: 60%;
+      width: 28%;
+      top: 0;
+      bottom: 0;
+      background: rgba(76, 217, 100, 0.35);
+    }
+
+    .bbq-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: #ff9800;
+      transition: width 0.06s linear;
+    }
+
+    .bbq-feedback {
+      min-height: 1.4em;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #ffb74d;
+      margin-bottom: 12px;
+    }
   </style>
 </head>
 <body>
@@ -1458,6 +1591,30 @@
       </div>
 
       <button class="btn-cream" id="pi-reset-btn" style="width: 100%;">Neu starten</button>
+    </div>
+  </div>
+  <!-- Easter Egg: Felix' Texas BBQ -->
+  <div class="bbq-modal" id="bbq-modal" aria-hidden="true">
+    <div class="bbq-box">
+      <button class="bbq-close" id="bbq-close" title="Schliessen">×</button>
+      <div class="bbq-title">🔥 Felix' Texas BBQ</div>
+      <div class="bbq-subtitle">Nimm das Fleisch vom Grill, wenn der Balken im grünen Bereich ist!</div>
+
+      <div class="bbq-stats">
+        <span id="bbq-score">Score: 0</span>
+        <span id="bbq-lives">❤️❤️❤️</span>
+        <span id="bbq-high">Best: 0</span>
+      </div>
+
+      <div class="bbq-grill" id="bbq-grill">
+        <div class="bbq-slot" data-slot="0"><div class="bbq-emoji"></div><div class="bbq-bar-wrap"><div class="bbq-bar-zone"></div><div class="bbq-bar-fill"></div></div></div>
+        <div class="bbq-slot" data-slot="1"><div class="bbq-emoji"></div><div class="bbq-bar-wrap"><div class="bbq-bar-zone"></div><div class="bbq-bar-fill"></div></div></div>
+        <div class="bbq-slot" data-slot="2"><div class="bbq-emoji"></div><div class="bbq-bar-wrap"><div class="bbq-bar-zone"></div><div class="bbq-bar-fill"></div></div></div>
+        <div class="bbq-slot" data-slot="3"><div class="bbq-emoji"></div><div class="bbq-bar-wrap"><div class="bbq-bar-zone"></div><div class="bbq-bar-fill"></div></div></div>
+      </div>
+
+      <div class="bbq-feedback" id="bbq-feedback">Bereit für Low &amp; Slow?</div>
+      <button class="btn-cream" id="bbq-start-btn" style="width: 100%;">Smoker anwerfen</button>
     </div>
   </div>
   <script>
@@ -1896,7 +2053,7 @@
           hotspot.style.height = m.height;
 
           const name = (m.name || '').trim().toLowerCase();
-          if (name === 'andrej' || name === 'ishan'|| name === 'jérôme') {
+          if (name === 'andrej' || name === 'ishan' || name.includes('jérôme') || name.includes('jerome') || name === 'felix') {
             hotspot.style.zIndex = 6;
           }
 
@@ -1919,7 +2076,6 @@
           hotspot.addEventListener('click', (e) => {
             e.stopPropagation();
 
-            // Alle anderen zuerst schliessen (verhindert Überlappen)
             const isActive = hotspot.classList.contains('active');
             document.querySelectorAll('.person-hotspot.active').forEach(el => el.classList.remove('active'));
             if (!isActive) hotspot.classList.add('active');
@@ -1947,8 +2103,8 @@
                 window.andrejTapTimer = setTimeout(() => { window.andrejTapCount = 0; }, 2500);
               }
             }
-          });
-// Easter Egg 3: 4× auf Jérôme -> Pi-Challenge
+
+            // Easter Egg 3: 4× auf Jérôme -> Pi-Challenge (JETZT DRINNEN!)
             if (name.includes('jérôme') || name.includes('jerome')) {
               window.jeromeTapCount = (window.jeromeTapCount || 0) + 1;
               clearTimeout(window.jeromeTapTimer);
@@ -1959,7 +2115,19 @@
                 window.jeromeTapTimer = setTimeout(() => { window.jeromeTapCount = 0; }, 2500);
               }
             }
-          wrapper.appendChild(hotspot);
+
+            // Easter Egg 4: 4× auf Felix -> Texas BBQ Grillmeister
+            if (name === 'felix') {
+              window.felixTapCount = (window.felixTapCount || 0) + 1;
+              clearTimeout(window.felixTapTimer);
+              if (window.felixTapCount >= 4) {
+                window.felixTapCount = 0;
+                if (typeof openBbqGame === 'function') openBbqGame();
+              } else {
+                window.felixTapTimer = setTimeout(() => { window.felixTapCount = 0; }, 2500);
+              }
+            }
+          });
           wrapper.appendChild(img);
           wrapper.appendChild(tooltip);
         });
@@ -2684,6 +2852,183 @@
           e.preventDefault();
           inputDigit(e.key);
         }
+      });
+    })();
+    // ===== FELIX' TEXAS BBQ =====
+    (() => {
+      const modal = document.getElementById('bbq-modal');
+      const closeBtn = document.getElementById('bbq-close');
+      const startBtn = document.getElementById('bbq-start-btn');
+      const scoreEl = document.getElementById('bbq-score');
+      const livesEl = document.getElementById('bbq-lives');
+      const highEl = document.getElementById('bbq-high');
+      const feedbackEl = document.getElementById('bbq-feedback');
+      const slotEls = Array.from(document.querySelectorAll('.bbq-slot'));
+
+      const MEATS = ['🥩', '🍖', '🌭', '🍗'];
+      let running = false;
+      let rafId = null;
+      let lastTime = 0;
+      let spawnTimer = 0;
+      let score = 0;
+      let lives = 3;
+      let highScore = Number(localStorage.getItem('felixBbqHigh') || 0);
+      let slots = [null, null, null, null];
+
+      highEl.textContent = `Best: ${highScore}`;
+
+      function updateUI() {
+        scoreEl.textContent = `Score: ${score}`;
+        livesEl.textContent = '❤️'.repeat(Math.max(0, lives)) + '🖤'.repeat(Math.max(0, 3 - lives));
+      }
+
+      function renderSlots() {
+        slots.forEach((s, i) => {
+          const el = slotEls[i];
+          const emojiEl = el.querySelector('.bbq-emoji');
+          const fillEl = el.querySelector('.bbq-bar-fill');
+
+          el.classList.remove('ready', 'burnt');
+          if (!s) {
+            emojiEl.textContent = '';
+            fillEl.style.width = '0%';
+            return;
+          }
+
+          emojiEl.textContent = s.emoji;
+          fillEl.style.width = `${Math.min(100, s.progress)}%`;
+
+          if (s.progress >= 60 && s.progress <= 88) {
+            fillEl.style.background = '#4cd964';
+            el.classList.add('ready');
+          } else if (s.progress > 88) {
+            fillEl.style.background = '#ff3b30';
+            el.classList.add('burnt');
+          } else {
+            fillEl.style.background = '#ff9800';
+          }
+        });
+      }
+
+      function gameOver(msg) {
+        running = false;
+        cancelAnimationFrame(rafId);
+        if (score > highScore) {
+          highScore = score;
+          localStorage.setItem('felixBbqHigh', highScore);
+          highEl.textContent = `Best: ${highScore}`;
+        }
+        feedbackEl.style.color = '#ff6b6b';
+        feedbackEl.textContent = `${msg} Final Score: ${score}`;
+        startBtn.textContent = 'Nochmal grillen!';
+      }
+
+      function loop(now) {
+        if (!running) return;
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+
+        const speedMult = 1 + score / 180;
+
+        spawnTimer -= dt;
+        if (spawnTimer <= 0) {
+          const free = slots.map((s, i) => s === null ? i : -1).filter(i => i !== -1);
+          if (free.length > 0) {
+            const idx = free[Math.floor(Math.random() * free.length)];
+            slots[idx] = {
+              emoji: MEATS[Math.floor(Math.random() * MEATS.length)],
+              progress: 0,
+              rate: (18 + Math.random() * 14) * speedMult
+            };
+          }
+          spawnTimer = Math.max(0.75, 1.9 / speedMult);
+        }
+
+        for (let i = 0; i < slots.length; i++) {
+          const s = slots[i];
+          if (!s) continue;
+          s.progress += s.rate * dt;
+          if (s.progress >= 100) {
+            slots[i] = null;
+            lives--;
+            feedbackEl.style.color = '#ff6b6b';
+            feedbackEl.textContent = 'Verbrannt! 💨';
+            updateUI();
+            if (lives <= 0) {
+              renderSlots();
+              return gameOver('Smoker zu heiss!');
+            }
+          }
+        }
+
+        renderSlots();
+        rafId = requestAnimationFrame(loop);
+      }
+
+      function serveSlot(i) {
+        if (!running || !slots[i]) return;
+        const p = slots[i].progress;
+        slots[i] = null;
+
+        if (p >= 60 && p <= 88) {
+          score += 20;
+          feedbackEl.style.color = '#4cd964';
+          feedbackEl.textContent = 'PERFEKT! Texas-Level! 🔥 +20';
+        } else if (p < 60) {
+          lives--;
+          feedbackEl.style.color = '#ffb74d';
+          feedbackEl.textContent = 'Noch roh! 🥶';
+        } else {
+          lives--;
+          feedbackEl.style.color = '#ff6b6b';
+          feedbackEl.textContent = 'Zu kross! 💨';
+        }
+
+        updateUI();
+        renderSlots();
+        if (lives <= 0) gameOver('Feierabend am Grill!');
+      }
+
+      function startGame() {
+        slots = [null, null, null, null];
+        score = 0;
+        lives = 3;
+        spawnTimer = 0.3;
+        running = true;
+        feedbackEl.style.color = '#ffb74d';
+        feedbackEl.textContent = 'Tipp im grünen Bereich!';
+        startBtn.textContent = 'Neu starten';
+        updateUI();
+        renderSlots();
+        lastTime = performance.now();
+        cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(loop);
+      }
+
+      window.openBbqGame = () => {
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        slots = [null, null, null, null];
+        renderSlots();
+        feedbackEl.style.color = '#ffb74d';
+        feedbackEl.textContent = 'Bereit für Low & Slow?';
+      };
+
+      function closeGame() {
+        running = false;
+        cancelAnimationFrame(rafId);
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+      }
+
+      closeBtn.addEventListener('click', closeGame);
+      startBtn.addEventListener('click', startGame);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeGame(); });
+      slotEls.forEach(el => {
+        el.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          serveSlot(Number(el.dataset.slot));
+        });
       });
     })();
   </script>
