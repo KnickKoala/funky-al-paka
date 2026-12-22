@@ -999,6 +999,124 @@
       background: var(--purple-main);
       transform: scale(0.96);
     }
+    /* ===== EASTER EGG: JÉRÔME'S PI-CHALLENGE ===== */
+    .pi-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 8, 20, 0.92);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 16px;
+    }
+
+    .pi-modal.open {
+      display: flex;
+    }
+
+    .pi-box {
+      width: min(100%, 420px);
+      background: #171222;
+      border: 2px solid var(--purple-main);
+      border-radius: 18px;
+      padding: 20px;
+      text-align: center;
+      color: var(--text-white);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+      position: relative;
+    }
+
+    .pi-close {
+      position: absolute;
+      top: 10px;
+      right: 14px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .pi-close:hover { color: var(--cream); }
+
+    .pi-title {
+      color: var(--cream);
+      font-size: 1.35rem;
+      margin-bottom: 4px;
+    }
+
+    .pi-subtitle {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+    }
+
+    .pi-stats {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 10px;
+    }
+
+    .pi-display {
+      background: #0e0b15;
+      border: 1px solid #3f3154;
+      border-radius: 12px;
+      padding: 12px;
+      font-family: monospace;
+      font-size: 1.3rem;
+      letter-spacing: 0.08em;
+      color: var(--cream);
+      min-height: 54px;
+      word-break: break-all;
+      text-align: left;
+      margin-bottom: 10px;
+    }
+
+    .pi-display span.pi-next {
+      color: var(--purple-main);
+      animation: pulse 0.9s infinite;
+    }
+
+    .pi-feedback {
+      min-height: 1.4em;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #8ce99a;
+      margin-bottom: 12px;
+    }
+
+    .pi-keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .pi-key {
+      background: #2b2238;
+      border: 1px solid var(--purple-main);
+      color: #fff;
+      border-radius: 10px;
+      padding: 12px 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .pi-key:active {
+      background: var(--purple-main);
+      transform: scale(0.95);
+    }
+
+    .pi-key.zero {
+      grid-column: span 3;
+    }
   </style>
 </head>
 <body>
@@ -1309,6 +1427,37 @@
       </div>
 
       <button class="btn-cream" id="snow-start-btn" style="width: 100%;">Loscarven</button>
+    </div>
+  </div>
+  <!-- Easter Egg: Jérôme's Pi-Challenge -->
+  <div class="pi-modal" id="pi-modal" aria-hidden="true">
+    <div class="pi-box">
+      <button class="pi-close" id="pi-close" title="Schliessen">×</button>
+      <div class="pi-title">🥧 Jérôme's Pi-Challenge</div>
+      <div class="pi-subtitle">Wie viele Nachkommastellen von Pi kennst du?</div>
+
+      <div class="pi-stats">
+        <span id="pi-score">Stellen: 0</span>
+        <span id="pi-high">Best: 0</span>
+      </div>
+
+      <div class="pi-display" id="pi-display">3.<span class="pi-next">_</span></div>
+      <div class="pi-feedback" id="pi-feedback">Tipp die nächste Zahl!</div>
+
+      <div class="pi-keypad" id="pi-keypad">
+        <button class="pi-key" data-digit="1">1</button>
+        <button class="pi-key" data-digit="2">2</button>
+        <button class="pi-key" data-digit="3">3</button>
+        <button class="pi-key" data-digit="4">4</button>
+        <button class="pi-key" data-digit="5">5</button>
+        <button class="pi-key" data-digit="6">6</button>
+        <button class="pi-key" data-digit="7">7</button>
+        <button class="pi-key" data-digit="8">8</button>
+        <button class="pi-key" data-digit="9">9</button>
+        <button class="pi-key zero" data-digit="0">0</button>
+      </div>
+
+      <button class="btn-cream" id="pi-reset-btn" style="width: 100%;">Neu starten</button>
     </div>
   </div>
   <script>
@@ -1747,7 +1896,7 @@
           hotspot.style.height = m.height;
 
           const name = (m.name || '').trim().toLowerCase();
-          if (name === 'andrej' || name === 'ishan') {
+          if (name === 'andrej' || name === 'ishan'|| name === 'jérôme') {
             hotspot.style.zIndex = 6;
           }
 
@@ -1799,7 +1948,17 @@
               }
             }
           });
-
+// Easter Egg 3: 4× auf Jérôme -> Pi-Challenge
+            if (name.includes('jérôme') || name.includes('jerome')) {
+              window.jeromeTapCount = (window.jeromeTapCount || 0) + 1;
+              clearTimeout(window.jeromeTapTimer);
+              if (window.jeromeTapCount >= 4) {
+                window.jeromeTapCount = 0;
+                if (typeof openPiGame === 'function') openPiGame();
+              } else {
+                window.jeromeTapTimer = setTimeout(() => { window.jeromeTapCount = 0; }, 2500);
+              }
+            }
           wrapper.appendChild(hotspot);
           wrapper.appendChild(img);
           wrapper.appendChild(tooltip);
@@ -2014,7 +2173,7 @@
         }
       });
     })();
-    // ===== ANDREJ'S POWDER RUN (SNOWBOARD GAME MIT SCHANZEN, TRICKS & BOOSTS) =====
+    // ===== ANDREJ'S POWDER RUN (MIT AKTIVEN LUFT-TRICKS & BOOSTS) =====
     (() => {
       const modal = document.getElementById('snow-modal');
       const closeBtn = document.getElementById('snow-close');
@@ -2035,8 +2194,12 @@
       let speed = 190;
       let spawnTimer = 0;
 
-      // Spieler-Zustand inkl. Sprung/Air-Time & Boost
-      const player = { x: 220, y: 84, vx: 0, airTime: 0, airDuration: 0.9, spin: 0, boostTimer: 0 };
+      const player = {
+        x: 220, y: 84, vx: 0,
+        airTime: 0, airDuration: 1.25,
+        spin: 0, boostTimer: 0,
+        spins: 0, grabs: 0
+      };
       let obstacles = [];
       let trail = [];
       let snowflakes = [];
@@ -2046,7 +2209,58 @@
       highEl.textContent = `Best: ${highScore} m`;
 
       function addPopup(text, x, y, color = '#946bff') {
-        popups.push({ text, x, y, life: 1.0, color });
+        popups.push({ text, x, y, life: 1.2, color });
+      }
+
+      function registerTrick(dir) {
+        if (!running || gameOver || player.airTime <= 0) return;
+        if (dir === 'left') {
+          player.spins++;
+          player.spin -= Math.PI * 1.4;
+          addPopup('Spin! ↻', player.x, player.y - 36, '#6200ea');
+        } else {
+          player.grabs++;
+          addPopup('Grab! 🤘', player.x, player.y - 36, '#ff6d00');
+        }
+      }
+
+      function evaluateTrick() {
+        const total = player.spins + player.grabs;
+        let label = 'OLLIE';
+        let bonus = 20;
+        let color = '#607d8b';
+
+        if (total >= 3 && player.spins > 0 && player.grabs > 0) {
+          label = 'DOUBLE CORK! 🔥';
+          bonus = 400;
+          color = '#d50000';
+        } else if (player.spins > 0 && player.grabs > 0) {
+          label = 'CORK 720°!';
+          bonus = 280;
+          color = '#aa00ff';
+        } else if (player.grabs >= 2) {
+          label = 'METHOD AIR!';
+          bonus = 180;
+          color = '#ff6d00';
+        } else if (player.spins >= 2) {
+          label = '720° SPIN!';
+          bonus = 160;
+          color = '#6200ea';
+        } else if (player.grabs === 1) {
+          label = 'INDY GRAB!';
+          bonus = 100;
+          color = '#ff6d00';
+        } else if (player.spins === 1) {
+          label = '360° SPIN!';
+          bonus = 80;
+          color = '#6200ea';
+        }
+
+        distance += bonus;
+        addPopup(`${label} +${bonus}m`, player.x, player.y - 24, color);
+        player.spins = 0;
+        player.grabs = 0;
+        player.spin = 0;
       }
 
       function resetState() {
@@ -2055,6 +2269,8 @@
         player.vx = 0;
         player.airTime = 0;
         player.spin = 0;
+        player.spins = 0;
+        player.grabs = 0;
         player.boostTimer = 0;
         obstacles = [];
         trail = [];
@@ -2075,10 +2291,10 @@
       function spawnObstacle() {
         const r = Math.random();
         let type = 'tree';
-        if (r > 0.55) type = 'rock';
-        if (r > 0.72) type = 'jump';   // Schanze für Tricks!
-        if (r > 0.84) type = 'boost';  // Speed-Boost-Streifen!
-        if (r > 0.92) type = 'star';   // Bonus-Funk-Punkt
+        if (r > 0.52) type = 'rock';
+        if (r > 0.68) type = 'jump';
+        if (r > 0.84) type = 'boost';
+        if (r > 0.92) type = 'star';
 
         obstacles.push({
           x: 28 + Math.random() * (canvas.width - 56),
@@ -2089,14 +2305,12 @@
       }
 
       function drawScene() {
-        // Tiefschnee-Hintergrund
         const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
         grad.addColorStop(0, player.boostTimer > 0 ? '#e3d9ff' : '#dde9f8');
         grad.addColorStop(1, '#ffffff');
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-        // Board-Spur im Tiefschnee (nur am Boden)
         if (trail.length > 1) {
           ctx.strokeStyle = player.boostTimer > 0 ? 'rgba(148, 107, 255, 0.75)' : 'rgba(148, 107, 255, 0.35)';
           ctx.lineWidth = player.boostTimer > 0 ? 12 : 8;
@@ -2110,7 +2324,6 @@
           ctx.stroke();
         }
 
-        // Hindernisse, Schanzen, Boosts & Sterne
         obstacles.forEach(o => {
           if (o.type === 'tree') {
             ctx.fillStyle = '#4e342e';
@@ -2139,7 +2352,6 @@
             ctx.ellipse(o.x - 3, o.y - 5, 11, 5, -0.2, 0, Math.PI * 2);
             ctx.fill();
           } else if (o.type === 'jump') {
-            // Schneeschanze
             ctx.fillStyle = '#7e57c2';
             ctx.beginPath();
             ctx.moveTo(o.x - 24, o.y + 8);
@@ -2153,7 +2365,6 @@
             ctx.textAlign = 'center';
             ctx.fillText('▲▲▲', o.x, o.y + 4);
           } else if (o.type === 'boost') {
-            // Turbo-Streifen
             ctx.fillStyle = '#ff6d00';
             ctx.beginPath();
             ctx.roundRect(o.x - 18, o.y - 10, 36, 20, 6);
@@ -2169,34 +2380,35 @@
           }
         });
 
-        // Schatten (bleibt am Boden, wenn Andrej springt)
         const airProgress = player.airTime > 0 ? Math.sin((player.airTime / player.airDuration) * Math.PI) : 0;
         if (airProgress > 0) {
           ctx.fillStyle = 'rgba(0, 0, 0, 0.18)';
           ctx.beginPath();
           ctx.ellipse(player.x, player.y + 18, 14 + airProgress * 4, 6, 0, 0, Math.PI * 2);
           ctx.fill();
+
+          // Hinweis in der Luft für Tricks
+          ctx.fillStyle = '#141926';
+          ctx.font = 'bold 13px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('← Spin  |  Grab →', canvas.width / 2, 24);
         }
 
-        // Snowboarder (Andrej) – skaliert & dreht sich in der Luft!
         ctx.save();
-        ctx.translate(player.x, player.y - airProgress * 28);
-        const scale = 1 + airProgress * 0.45;
+        ctx.translate(player.x, player.y - airProgress * 32);
+        const scale = 1 + airProgress * 0.45 + (player.grabs > 0 && player.airTime > 0 ? 0.1 : 0);
         ctx.scale(scale, scale);
         ctx.rotate(player.airTime > 0 ? player.spin : player.vx * 0.0012);
 
-        // Snowboard
         ctx.fillStyle = player.boostTimer > 0 ? '#ff6d00' : '#946bff';
         ctx.beginPath();
         ctx.roundRect(-8, -18, 16, 42, 8);
         ctx.fill();
-        // Fahrer
         ctx.font = '24px sans-serif';
         ctx.textAlign = 'center';
         ctx.fillText('🏂', 0, 6);
         ctx.restore();
 
-        // Schneeflocken
         ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
         snowflakes.forEach(f => {
           ctx.beginPath();
@@ -2204,11 +2416,10 @@
           ctx.fill();
         });
 
-        // Pop-up-Texte für Tricks, Boosts & Sterne
         popups.forEach(p => {
           ctx.globalAlpha = Math.max(0, p.life);
           ctx.fillStyle = p.color;
-          ctx.font = 'bold 16px sans-serif';
+          ctx.font = 'bold 15px sans-serif';
           ctx.textAlign = 'center';
           ctx.fillText(p.text, p.x, p.y);
           ctx.globalAlpha = 1;
@@ -2232,7 +2443,6 @@
         lastTime = now;
 
         if (!gameOver) {
-          // Boost-Timer & Geschwindigkeit
           if (player.boostTimer > 0) player.boostTimer -= dt;
           const baseSpeed = Math.min(460, 190 + distance * 0.3);
           speed = player.boostTimer > 0 ? baseSpeed + 180 : baseSpeed;
@@ -2240,19 +2450,14 @@
           distance += speed * dt * 0.08;
           scoreEl.textContent = `Meter: ${Math.floor(distance)} m`;
 
-          // Sprung / 360°-Flip aktualisieren
           if (player.airTime > 0) {
             player.airTime -= dt;
-            player.spin += dt * Math.PI * 2.5; // Cooler Flip in der Luft
             if (player.airTime <= 0) {
               player.airTime = 0;
-              player.spin = 0;
-              distance += 100;
-              addPopup('360° FLIP! +100m', player.x, player.y - 20, '#6200ea');
+              evaluateTrick();
             }
           }
 
-          // Steuerung
           const moveAccel = player.boostTimer > 0 ? 310 : 260;
           if (keys.left) player.vx = -moveAccel;
           else if (keys.right) player.vx = moveAccel;
@@ -2260,16 +2465,13 @@
 
           player.x = Math.max(20, Math.min(canvas.width - 20, player.x + player.vx * dt));
 
-          // Spur aktualisieren (unterbricht sauber während dem Sprung)
           trail.push({ x: player.x, y: player.y + 12, breakLine: player.airTime > 0 });
           trail.forEach(p => p.y -= speed * dt);
           trail = trail.filter(p => p.y > -20);
 
-          // Pop-ups nach oben schweben lassen
-          popups.forEach(p => { p.y -= 40 * dt; p.life -= dt * 1.1; });
+          popups.forEach(p => { p.y -= 36 * dt; p.life -= dt * 1.05; });
           popups = popups.filter(p => p.life > 0);
 
-          // Schneeflocken
           snowflakes.forEach(f => {
             f.y -= speed * dt * f.s * 0.5;
             if (f.y < -10) {
@@ -2278,23 +2480,22 @@
             }
           });
 
-          // Hindernisse spawnen
           spawnTimer -= dt;
           if (spawnTimer <= 0) {
             spawnObstacle();
             spawnTimer = Math.max(0.28, 0.88 - (baseSpeed - 190) * 0.002);
           }
 
-          // Bewegung & Kollision
           for (let i = obstacles.length - 1; i >= 0; i--) {
             const o = obstacles[i];
             o.y -= speed * dt;
-
             const dx = Math.abs(player.x - o.x);
             const dy = Math.abs(player.y - o.y);
 
             if (o.type === 'jump' && player.airTime === 0 && dx < 28 && dy < 16) {
               player.airTime = player.airDuration;
+              player.spins = 0;
+              player.grabs = 0;
               player.spin = 0;
               obstacles.splice(i, 1);
               continue;
@@ -2357,26 +2558,133 @@
       startBtn.addEventListener('click', startGame);
       modal.addEventListener('click', (e) => { if (e.target === modal) closeGame(); });
 
-      // Tastatur
       document.addEventListener('keydown', (e) => {
         if (!modal.classList.contains('open')) return;
-        if (e.key === 'ArrowLeft') { e.preventDefault(); keys.left = true; }
-        if (e.key === 'ArrowRight') { e.preventDefault(); keys.right = true; }
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          if (!e.repeat && player.airTime > 0) registerTrick('left');
+          keys.left = true;
+        }
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          if (!e.repeat && player.airTime > 0) registerTrick('right');
+          keys.right = true;
+        }
       });
       document.addEventListener('keyup', (e) => {
         if (e.key === 'ArrowLeft') keys.left = false;
         if (e.key === 'ArrowRight') keys.right = false;
       });
 
-      // Touch-Buttons für Smartphone
       const bindHold = (btn, dir) => {
-        btn.addEventListener('pointerdown', (e) => { e.preventDefault(); keys[dir] = true; });
+        btn.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          if (player.airTime > 0) registerTrick(dir);
+          keys[dir] = true;
+        });
         btn.addEventListener('pointerup', () => { keys[dir] = false; });
         btn.addEventListener('pointerleave', () => { keys[dir] = false; });
         btn.addEventListener('pointercancel', () => { keys[dir] = false; });
       };
       bindHold(leftBtn, 'left');
       bindHold(rightBtn, 'right');
+    })();
+
+    // ===== JÉRÔME'S PI-CHALLENGE =====
+    (() => {
+      const PI_DIGITS = '1415926535897932384626433832795028841971693993751058209749445923078164062862089986280348253421170679';
+      const modal = document.getElementById('pi-modal');
+      const closeBtn = document.getElementById('pi-close');
+      const resetBtn = document.getElementById('pi-reset-btn');
+      const displayEl = document.getElementById('pi-display');
+      const scoreEl = document.getElementById('pi-score');
+      const highEl = document.getElementById('pi-high');
+      const feedbackEl = document.getElementById('pi-feedback');
+
+      let index = 0;
+      let highScore = Number(localStorage.getItem('jeromePiHigh') || 0);
+      highEl.textContent = `Best: ${highScore}`;
+
+      function updateDisplay() {
+        const shown = PI_DIGITS.slice(0, index);
+        displayEl.innerHTML = `3.${shown}<span class="pi-next">_</span>`;
+        scoreEl.textContent = `Stellen: ${index}`;
+      }
+
+      function resetGame() {
+        index = 0;
+        feedbackEl.style.color = '#8ce99a';
+        feedbackEl.textContent = 'Tipp die nächste Zahl nach dem Punkt!';
+        updateDisplay();
+      }
+
+      function inputDigit(d) {
+        if (!modal.classList.contains('open')) return;
+        const expected = PI_DIGITS[index];
+        if (!expected) {
+          feedbackEl.style.color = '#ffd43b';
+          feedbackEl.textContent = '100 Stellen! Du bist krasser als Jérôme! 🏆';
+          return;
+        }
+
+        if (d === expected) {
+          index++;
+          updateDisplay();
+          if (index > highScore) {
+            highScore = index;
+            localStorage.setItem('jeromePiHigh', highScore);
+            highEl.textContent = `Best: ${highScore}`;
+          }
+          if (index === 5) {
+            feedbackEl.style.color = '#8ce99a';
+            feedbackEl.textContent = 'Nice, das ist der Anfang – mach weiter, ohne Bangen!';
+          } else if (index === 10) {
+            feedbackEl.style.color = '#8ce99a';
+            feedbackEl.textContent = 'Zehn Stellen schon, das ist fein – Jérôme wär stolz, ganz allgemein! 🎶';
+          } else if (index === 20) {
+            feedbackEl.style.color = '#ffd43b';
+            feedbackEl.textContent = '20 Stellen! Langsam tanzt das Baritonsax! 🎷';
+          } else if (index === 50) {
+            feedbackEl.style.color = '#ffd43b';
+            feedbackEl.textContent = '50 STELLEN! Du hast Jérôme offiziell eingeholt! 🔥';
+          } else {
+            feedbackEl.style.color = '#8ce99a';
+            feedbackEl.textContent = 'Richtig! ✓';
+          }
+        } else {
+          feedbackEl.style.color = '#ff6b6b';
+          feedbackEl.textContent = `Falsch! Nach 3.${PI_DIGITS.slice(Math.max(0, index - 3), index)} käme "${expected}". Nochmal!`;
+          index = 0;
+          setTimeout(updateDisplay, 50);
+        }
+      }
+
+      window.openPiGame = () => {
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        resetGame();
+      };
+
+      function closeGame() {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+      }
+
+      closeBtn.addEventListener('click', closeGame);
+      resetBtn.addEventListener('click', resetGame);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeGame(); });
+
+      document.querySelectorAll('.pi-key').forEach(btn => {
+        btn.addEventListener('click', () => inputDigit(btn.dataset.digit));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (!modal.classList.contains('open')) return;
+        if (e.key >= '0' && e.key <= '9') {
+          e.preventDefault();
+          inputDigit(e.key);
+        }
+      });
     })();
   </script>
 
