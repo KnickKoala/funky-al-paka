@@ -1725,21 +1725,7 @@
 
     loadConcertsFromICS();
     
-    // Tap-Unterstützung für iOS Safari (und Touch-Geräte generell)
-    document.querySelectorAll('.person-hotspot').forEach(hotspot => {
-      hotspot.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const isActive = hotspot.classList.contains('active');
-        document.querySelectorAll('.person-hotspot.active').forEach(el => el.classList.remove('active'));
-        if (!isActive) hotspot.classList.add('active');
-      });
-    });
-
-    // Beim Tippen neben das Foto Auswahl wieder schliessen
-    document.addEventListener('click', () => {
-      document.querySelectorAll('.person-hotspot.active').forEach(el => el.classList.remove('active'));
-    });
-    // Bandmitglieder automatisch aus members.json laden
+// Bandmitglieder automatisch aus members.json laden
     async function loadBandMembers() {
       const wrapper = document.getElementById('band-interactive');
       if (!wrapper) return;
@@ -1757,6 +1743,11 @@
           hotspot.style.top = m.top;
           hotspot.style.width = m.width;
           hotspot.style.height = m.height;
+
+          const name = (m.name || '').trim().toLowerCase();
+          if (name === 'andrej' || name === 'ishan') {
+            hotspot.style.zIndex = 6;
+          }
 
           // Cutout-Bild
           const img = document.createElement('img');
@@ -1782,8 +1773,6 @@
             document.querySelectorAll('.person-hotspot.active').forEach(el => el.classList.remove('active'));
             if (!isActive) hotspot.classList.add('active');
 
-            const name = (m.name || '').toLowerCase();
-
             // Easter Egg 1: 4× auf Ishan -> Funk's Groove Game
             if (name === 'ishan') {
               window.ishanTapCount = (window.ishanTapCount || 0) + 1;
@@ -1792,7 +1781,7 @@
                 window.ishanTapCount = 0;
                 if (typeof openGrooveGame === 'function') openGrooveGame();
               } else {
-                window.ishanTapTimer = setTimeout(() => { window.ishanTapCount = 0; }, 2000);
+                window.ishanTapTimer = setTimeout(() => { window.ishanTapCount = 0; }, 2500);
               }
             }
 
@@ -1804,7 +1793,7 @@
                 window.andrejTapCount = 0;
                 if (typeof openSnowGame === 'function') openSnowGame();
               } else {
-                window.andrejTapTimer = setTimeout(() => { window.andrejTapCount = 0; }, 2000);
+                window.andrejTapTimer = setTimeout(() => { window.andrejTapCount = 0; }, 2500);
               }
             }
           });
