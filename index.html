@@ -816,10 +816,12 @@
     }
 
     .funk-alpaka {
-      font-size: 4rem;
-      line-height: 1;
-      transition: transform 0.15s ease;
+      height: 92px;
+      width: auto;
+      object-fit: contain;
+      transition: transform 0.15s ease, filter 0.15s ease;
       user-select: none;
+      pointer-events: none;
     }
 
     .funk-alpaka.dance-left { transform: translateX(-18px) rotate(-14deg) scale(1.08); }
@@ -1269,7 +1271,7 @@
       </div>
 
       <div class="funk-stage">
-        <div class="funk-alpaka" id="funk-alpaka">🦙</div>
+        <img class="funk-alpaka" id="funk-alpaka" src="alpaka.gif" alt="Funky Alpaka">
         <div class="groove-feedback" id="groove-feedback">Bereit?</div>
       </div>
 
@@ -2012,7 +2014,7 @@
         }
       });
     })();
-    // ===== ANDREJ'S POWDER RUN (SNOWBOARD GAME) =====
+    // ===== ANDREJ'S POWDER RUN (SNOWBOARD GAME MIT SCHANZEN, TRICKS & BOOSTS) =====
     (() => {
       const modal = document.getElementById('snow-modal');
       const closeBtn = document.getElementById('snow-close');
@@ -2030,73 +2032,85 @@
       let lastTime = 0;
       let distance = 0;
       let highScore = Number(localStorage.getItem('andrejPowderHigh') || 0);
-      let speed = 180;
+      let speed = 190;
       let spawnTimer = 0;
-      let flakeTimer = 0;
 
-      const player = { x: 220, y: 84, vx: 0, dir: 0 };
+      // Spieler-Zustand inkl. Sprung/Air-Time & Boost
+      const player = { x: 220, y: 84, vx: 0, airTime: 0, airDuration: 0.9, spin: 0, boostTimer: 0 };
       let obstacles = [];
       let trail = [];
       let snowflakes = [];
+      let popups = [];
       let keys = { left: false, right: false };
 
       highEl.textContent = `Best: ${highScore} m`;
+
+      function addPopup(text, x, y, color = '#946bff') {
+        popups.push({ text, x, y, life: 1.0, color });
+      }
 
       function resetState() {
         player.x = canvas.width / 2;
         player.y = 84;
         player.vx = 0;
+        player.airTime = 0;
+        player.spin = 0;
+        player.boostTimer = 0;
         obstacles = [];
         trail = [];
-        snowflakes = Array.from({ length: 28 }, () => ({
+        popups = [];
+        snowflakes = Array.from({ length: 30 }, () => ({
           x: Math.random() * canvas.width,
           y: Math.random() * canvas.height,
           r: 1.5 + Math.random() * 2.5,
           s: 0.4 + Math.random() * 0.8
         }));
         distance = 0;
-        speed = 180;
+        speed = 190;
         spawnTimer = 0.6;
         gameOver = false;
         scoreEl.textContent = 'Meter: 0 m';
       }
 
       function spawnObstacle() {
-        const typeRand = Math.random();
+        const r = Math.random();
         let type = 'tree';
-        if (typeRand > 0.72) type = 'rock';
-        if (typeRand > 0.86) type = 'star'; // Bonus-Funk-Punkt
+        if (r > 0.55) type = 'rock';
+        if (r > 0.72) type = 'jump';   // Schanze für Tricks!
+        if (r > 0.84) type = 'boost';  // Speed-Boost-Streifen!
+        if (r > 0.92) type = 'star';   // Bonus-Funk-Punkt
 
         obstacles.push({
-          x: 24 + Math.random() * (canvas.width - 48),
+          x: 28 + Math.random() * (canvas.width - 56),
           y: canvas.height + 30,
           type,
-          size: type === 'tree' ? 22 : type === 'rock' ? 16 : 14
+          size: type === 'tree' ? 22 : type === 'rock' ? 16 : 22
         });
       }
 
       function drawScene() {
         // Tiefschnee-Hintergrund
         const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
-        grad.addColorStop(0, '#dde9f8');
+        grad.addColorStop(0, player.boostTimer > 0 ? '#e3d9ff' : '#dde9f8');
         grad.addColorStop(1, '#ffffff');
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-        // Board-Spur im Tiefschnee
+        // Board-Spur im Tiefschnee (nur am Boden)
         if (trail.length > 1) {
-          ctx.strokeStyle = 'rgba(148, 107, 255, 0.35)';
-          ctx.lineWidth = 8;
+          ctx.strokeStyle = player.boostTimer > 0 ? 'rgba(148, 107, 255, 0.75)' : 'rgba(148, 107, 255, 0.35)';
+          ctx.lineWidth = player.boostTimer > 0 ? 12 : 8;
           ctx.lineCap = 'round';
           ctx.beginPath();
           trail.forEach((p, idx) => {
-            if (idx === 0) ctx.moveTo(p.x, p.y);
+            if (p.breakLine) ctx.moveTo(p.x, p.y);
+            else if (idx === 0) ctx.moveTo(p.x, p.y);
             else ctx.lineTo(p.x, p.y);
           });
           ctx.stroke();
         }
 
-        // Hindernisse & Sterne
+        // Hindernisse, Schanzen, Boosts & Sterne
         obstacles.forEach(o => {
           if (o.type === 'tree') {
             ctx.fillStyle = '#4e342e';
@@ -2108,7 +2122,6 @@
             ctx.lineTo(o.x + 20, o.y);
             ctx.closePath();
             ctx.fill();
-            // Schneehaube
             ctx.fillStyle = '#f4f9ff';
             ctx.beginPath();
             ctx.moveTo(o.x, o.y - 34);
@@ -2125,6 +2138,30 @@
             ctx.beginPath();
             ctx.ellipse(o.x - 3, o.y - 5, 11, 5, -0.2, 0, Math.PI * 2);
             ctx.fill();
+          } else if (o.type === 'jump') {
+            // Schneeschanze
+            ctx.fillStyle = '#7e57c2';
+            ctx.beginPath();
+            ctx.moveTo(o.x - 24, o.y + 8);
+            ctx.lineTo(o.x + 24, o.y + 8);
+            ctx.lineTo(o.x + 18, o.y - 8);
+            ctx.lineTo(o.x - 18, o.y - 8);
+            ctx.closePath();
+            ctx.fill();
+            ctx.fillStyle = '#fff';
+            ctx.font = 'bold 11px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('▲▲▲', o.x, o.y + 4);
+          } else if (o.type === 'boost') {
+            // Turbo-Streifen
+            ctx.fillStyle = '#ff6d00';
+            ctx.beginPath();
+            ctx.roundRect(o.x - 18, o.y - 10, 36, 20, 6);
+            ctx.fill();
+            ctx.fillStyle = '#fff7d4';
+            ctx.font = 'bold 13px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('⚡⚡', o.x, o.y + 5);
           } else {
             ctx.font = '22px sans-serif';
             ctx.textAlign = 'center';
@@ -2132,12 +2169,24 @@
           }
         });
 
-        // Snowboarder (Andrej)
+        // Schatten (bleibt am Boden, wenn Andrej springt)
+        const airProgress = player.airTime > 0 ? Math.sin((player.airTime / player.airDuration) * Math.PI) : 0;
+        if (airProgress > 0) {
+          ctx.fillStyle = 'rgba(0, 0, 0, 0.18)';
+          ctx.beginPath();
+          ctx.ellipse(player.x, player.y + 18, 14 + airProgress * 4, 6, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Snowboarder (Andrej) – skaliert & dreht sich in der Luft!
         ctx.save();
-        ctx.translate(player.x, player.y);
-        ctx.rotate(player.vx * 0.0012);
+        ctx.translate(player.x, player.y - airProgress * 28);
+        const scale = 1 + airProgress * 0.45;
+        ctx.scale(scale, scale);
+        ctx.rotate(player.airTime > 0 ? player.spin : player.vx * 0.0012);
+
         // Snowboard
-        ctx.fillStyle = '#946bff';
+        ctx.fillStyle = player.boostTimer > 0 ? '#ff6d00' : '#946bff';
         ctx.beginPath();
         ctx.roundRect(-8, -18, 16, 42, 8);
         ctx.fill();
@@ -2153,6 +2202,16 @@
           ctx.beginPath();
           ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
           ctx.fill();
+        });
+
+        // Pop-up-Texte für Tricks, Boosts & Sterne
+        popups.forEach(p => {
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.fillStyle = p.color;
+          ctx.font = 'bold 16px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(p.text, p.x, p.y);
+          ctx.globalAlpha = 1;
         });
 
         if (gameOver) {
@@ -2173,23 +2232,42 @@
         lastTime = now;
 
         if (!gameOver) {
-          // Geschwindigkeit steigt kontinuierlich von 180 bis max 460 px/s
-          speed = Math.min(460, 180 + distance * 0.35);
+          // Boost-Timer & Geschwindigkeit
+          if (player.boostTimer > 0) player.boostTimer -= dt;
+          const baseSpeed = Math.min(460, 190 + distance * 0.3);
+          speed = player.boostTimer > 0 ? baseSpeed + 180 : baseSpeed;
+
           distance += speed * dt * 0.08;
           scoreEl.textContent = `Meter: ${Math.floor(distance)} m`;
 
+          // Sprung / 360°-Flip aktualisieren
+          if (player.airTime > 0) {
+            player.airTime -= dt;
+            player.spin += dt * Math.PI * 2.5; // Cooler Flip in der Luft
+            if (player.airTime <= 0) {
+              player.airTime = 0;
+              player.spin = 0;
+              distance += 100;
+              addPopup('360° FLIP! +100m', player.x, player.y - 20, '#6200ea');
+            }
+          }
+
           // Steuerung
-          const moveAccel = 260;
+          const moveAccel = player.boostTimer > 0 ? 310 : 260;
           if (keys.left) player.vx = -moveAccel;
           else if (keys.right) player.vx = moveAccel;
           else player.vx *= 0.84;
 
           player.x = Math.max(20, Math.min(canvas.width - 20, player.x + player.vx * dt));
 
-          // Spur aktualisieren
-          trail.push({ x: player.x, y: player.y + 12 });
+          // Spur aktualisieren (unterbricht sauber während dem Sprung)
+          trail.push({ x: player.x, y: player.y + 12, breakLine: player.airTime > 0 });
           trail.forEach(p => p.y -= speed * dt);
           trail = trail.filter(p => p.y > -20);
+
+          // Pop-ups nach oben schweben lassen
+          popups.forEach(p => { p.y -= 40 * dt; p.life -= dt * 1.1; });
+          popups = popups.filter(p => p.life > 0);
 
           // Schneeflocken
           snowflakes.forEach(f => {
@@ -2200,11 +2278,11 @@
             }
           });
 
-          // Hindernisse spawnen (wird mit steigendem Speed dichter)
+          // Hindernisse spawnen
           spawnTimer -= dt;
           if (spawnTimer <= 0) {
             spawnObstacle();
-            spawnTimer = Math.max(0.28, 0.9 - (speed - 180) * 0.002);
+            spawnTimer = Math.max(0.28, 0.88 - (baseSpeed - 190) * 0.002);
           }
 
           // Bewegung & Kollision
@@ -2215,11 +2293,23 @@
             const dx = Math.abs(player.x - o.x);
             const dy = Math.abs(player.y - o.y);
 
-            if (o.type === 'star' && dx < 24 && dy < 24) {
-              distance += 25;
+            if (o.type === 'jump' && player.airTime === 0 && dx < 28 && dy < 16) {
+              player.airTime = player.airDuration;
+              player.spin = 0;
               obstacles.splice(i, 1);
               continue;
-            } else if (o.type !== 'star' && dx < o.size && dy < 16) {
+            } else if (o.type === 'boost' && dx < 24 && dy < 18) {
+              player.boostTimer = 2.0;
+              distance += 40;
+              addPopup('BOOST! ⚡', player.x, player.y - 20, '#ff6d00');
+              obstacles.splice(i, 1);
+              continue;
+            } else if (o.type === 'star' && dx < 24 && dy < 24) {
+              distance += 30;
+              addPopup('+30m 💜', o.x, o.y - 10, '#946bff');
+              obstacles.splice(i, 1);
+              continue;
+            } else if ((o.type === 'tree' || o.type === 'rock') && player.airTime === 0 && dx < o.size && dy < 16) {
               gameOver = true;
               const finalDist = Math.floor(distance);
               if (finalDist > highScore) {
