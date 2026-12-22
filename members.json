@@ -44,7 +44,7 @@
   {
     "name": "felix",
     "role": "Keyboard",
-    "bio": "Ich kann kein Volleyball spielen <dv> Ich esse kein Zmorge <dv> Mein Lieblingsessen ist Texas BBQ",
+    "bio": "Ich kann kein Volleyball spielen <br> Ich esse kein Zmorge <br> Mein Lieblingsessen ist Texas BBQ",
     "image": "Felix.png",
     "left": "26%", "top": "8%", "width": "12%", "height": "42%"
   },
