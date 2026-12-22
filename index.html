@@ -1499,6 +1499,215 @@
       color: #ffd43b;
       margin-bottom: 12px;
     }
+    /* ===== EINHEITLICHER FUNKY AL PAKA STYLE FÜR ALLE SPIELE ===== */
+    .groove-modal, .snow-modal, .pi-modal, .bbq-modal, .trumpet-modal, .wallis-modal {
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(8px);
+    }
+
+    .groove-box, .snow-box, .pi-box, .bbq-box, .trumpet-box, .wallis-box {
+      background: var(--bg-card);
+      border: 2px solid var(--purple-main);
+      box-shadow: 0 0 36px rgba(148, 107, 255, 0.28), 0 20px 50px rgba(0, 0, 0, 0.9);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Dezente schwebende Noten-Deko in allen Spielboxen */
+    .groove-box::before, .trumpet-box::before, .pi-box::before, .bbq-box::before, .wallis-box::before, .snow-box::before {
+      content: "♪   ♫   ♩";
+      position: absolute;
+      top: 10px;
+      left: 16px;
+      font-size: 0.95rem;
+      letter-spacing: 0.25em;
+      color: rgba(148, 107, 255, 0.22);
+      pointer-events: none;
+    }
+
+    .groove-title, .snow-title, .pi-title, .bbq-title, .trumpet-title, .wallis-title {
+      color: var(--cream);
+      text-shadow: 0 2px 10px rgba(148, 107, 255, 0.45);
+    }
+
+    .groove-stats, .snow-stats, .pi-stats, .bbq-stats, .trumpet-stats, .wallis-stats {
+      background: #1a1a1a;
+      border: 1px solid var(--border-dark);
+      border-radius: 999px;
+      padding: 6px 14px;
+      color: var(--cream);
+    }
+
+    /* Einheitliche Buttons */
+    .pi-key, .snow-btn, .wallis-opt, .dance-btn {
+      background: #1e1a28;
+      border: 1px solid var(--purple-main);
+      color: var(--cream);
+      transition: transform 0.1s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .pi-key:hover, .snow-btn:hover, .wallis-opt:hover, .dance-btn:hover {
+      background: #2c2440;
+      box-shadow: 0 0 12px rgba(148, 107, 255, 0.35);
+    }
+
+    /* ===== ECHTE TROMPETEN-VENTILE (MICHEL) ===== */
+    .trumpet-note-card {
+      background: #181420;
+      border: 1px solid var(--purple-main);
+      border-radius: 14px;
+      box-shadow: inset 0 0 16px rgba(148, 107, 255, 0.15);
+    }
+
+    .trumpet-note-name {
+      color: var(--cream);
+      text-shadow: 0 0 12px rgba(148, 107, 255, 0.6);
+    }
+
+    .trumpet-chart-item {
+      background: #1a1624;
+      border: 1px solid #352a4f;
+    }
+
+    .trumpet-chart-item strong {
+      color: var(--cream);
+    }
+
+    .trumpet-pipe {
+      position: relative;
+      background: linear-gradient(180deg, #f3e7b3 0%, #c8a23e 45%, #7a5c14 100%);
+      height: 18px;
+      border-radius: 999px;
+      margin: 26px 14px 20px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.65), inset 0 2px 3px rgba(255, 255, 255, 0.5);
+    }
+
+    .trumpet-valves {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin: -44px 0 14px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .valve-btn {
+      width: 62px;
+      height: 78px;
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      touch-action: manipulation;
+    }
+
+    /* Runde Perlmutt-Ventilkappe oben */
+    .valve-cap {
+      width: 50px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fffdf5 0%, #e7dcc0 55%, #b3985a 100%);
+      border: 2px solid #8a6d29;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.6), inset 0 2px 4px #fff;
+      transition: transform 0.08s ease;
+    }
+
+    /* Messing-Schaft darunter */
+    .valve-stem {
+      width: 14px;
+      height: 20px;
+      background: linear-gradient(90deg, #7a5c14, #f5d87e, #7a5c14);
+      border-radius: 0 0 3px 3px;
+      transition: height 0.08s ease;
+    }
+
+    /* Ventil-Zylinder (Gehäuse) */
+    .valve-casing {
+      width: 34px;
+      height: 36px;
+      background: linear-gradient(90deg, #5e440d 0%, #e3bd55 45%, #f9e8a2 60%, #6e5111 100%);
+      border: 1px solid #3d2c07;
+      border-radius: 6px;
+      color: #1a1204;
+      font-weight: 900;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Gedrücktes Ventil */
+    .valve-btn.active .valve-cap {
+      transform: translateY(10px);
+      box-shadow: 0 0 14px rgba(148, 107, 255, 0.9), inset 0 2px 4px #fff;
+      border-color: var(--purple-main);
+    }
+
+    .valve-btn.active .valve-stem {
+      height: 10px;
+    }
+
+    .valve-key-hint {
+      font-size: 0.7rem;
+      color: var(--cream);
+      margin-top: 2px;
+      opacity: 0.85;
+    }
+
+    /* ===== SCHLAGZEUG & GROOVE (ISHAN) ===== */
+    .funk-stage {
+      background: radial-gradient(circle, rgba(148, 107, 255, 0.3), transparent 72%);
+      border: 1px solid var(--border-dark);
+      gap: 6px;
+      height: 145px;
+    }
+
+    .drum-kit-row {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 0 14px 10px;
+      pointer-events: none;
+    }
+
+    .drum-piece {
+      font-size: 2rem;
+      opacity: 0.75;
+      transition: transform 0.1s ease, filter 0.1s ease, opacity 0.1s ease;
+      filter: drop-shadow(0 0 6px rgba(148, 107, 255, 0.4));
+    }
+
+    .drum-piece.hit {
+      opacity: 1;
+      transform: scale(1.38) rotate(-8deg);
+      filter: drop-shadow(0 0 14px var(--cream));
+    }
+
+    .dance-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 8px 0;
+    }
+
+    .dance-btn small {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .note-arrow {
+      background: linear-gradient(135deg, var(--purple-main), #6f42c1);
+      border: 1px solid var(--cream);
+    }
   </style>
 </head>
 <body>
@@ -1771,6 +1980,14 @@
       </div>
 
       <div class="funk-stage">
+        <div class="funk-stage">
+        <div class="drum-kit-row">
+          <span class="drum-piece" id="drum-left">🥁</span>
+          <span class="drum-piece" id="drum-right">🎵</span>
+        </div>
+        <img class="funk-alpaka" id="funk-alpaka" src="alpaka.gif" alt="Funky Alpaka">
+        <div class="groove-feedback" id="groove-feedback">Bereit?</div>
+      </div>
         <img class="funk-alpaka" id="funk-alpaka" src="alpaka.gif" alt="Funky Alpaka">
         <div class="groove-feedback" id="groove-feedback">Bereit?</div>
       </div>
@@ -1780,10 +1997,10 @@
       </div>
 
       <div class="dance-controls">
-        <button class="dance-btn" data-dir="left">←</button>
-        <button class="dance-btn" data-dir="up">↑</button>
-        <button class="dance-btn" data-dir="down">↓</button>
-        <button class="dance-btn" data-dir="right">→</button>
+        <button class="dance-btn" data-dir="left">←<small>Snare</small></button>
+        <button class="dance-btn" data-dir="up">↑<small>Crash</small></button>
+        <button class="dance-btn" data-dir="down">↓<small>Kick</small></button>
+        <button class="dance-btn" data-dir="right">→<small>Hi-Hat</small></button>
       </div>
 
       <button class="btn-cream" id="groove-start-btn" style="width: 100%;">Starten</button>
@@ -1902,10 +2119,26 @@
         <div class="trumpet-timer-bar" id="trumpet-timer-bar"></div>
       </div>
 
+      <div class="trumpet-pipe"></div>
       <div class="trumpet-valves">
-        <button class="valve-btn" data-valve="1">←<small>Ventil 1</small></button>
-        <button class="valve-btn" data-valve="2">↓<small>Ventil 2</small></button>
-        <button class="valve-btn" data-valve="3">→<small>Ventil 3</small></button>
+        <button class="valve-btn" data-valve="1" type="button">
+          <span class="valve-cap"></span>
+          <span class="valve-stem"></span>
+          <span class="valve-casing">1</span>
+          <span class="valve-key-hint">←</span>
+        </button>
+        <button class="valve-btn" data-valve="2" type="button">
+          <span class="valve-cap"></span>
+          <span class="valve-stem"></span>
+          <span class="valve-casing">2</span>
+          <span class="valve-key-hint">↓</span>
+        </button>
+        <button class="valve-btn" data-valve="3" type="button">
+          <span class="valve-cap"></span>
+          <span class="valve-stem"></span>
+          <span class="valve-casing">3</span>
+          <span class="valve-key-hint">→</span>
+        </button>
       </div>
 
       <div class="trumpet-feedback" id="trumpet-feedback">Starte und triff den Ton!</div>
@@ -2531,6 +2764,13 @@
         setTimeout(() => {
           if (running) alpakaEl.className = 'funk-alpaka';
         }, 180);
+        const drumL = document.getElementById('drum-left');
+        const drumR = document.getElementById('drum-right');
+        const targetDrum = (dirObj.key === 'left' || dirObj.key === 'down') ? drumL : drumR;
+        if (targetDrum) {
+          targetDrum.classList.add('hit');
+          setTimeout(() => targetDrum.classList.remove('hit'), 140);
+        }
       }
 
       function spawnNote() {
